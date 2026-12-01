@@ -149,8 +149,7 @@ nav ul a.active{background:var(--ink);color:var(--white)}
 .map{margin-top:16px;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper)}
 
 .swatches{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:18px}
-.sw{border:2px solid var(--ink);border-radius:16px;height:130px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;font-weight:600;font-size:16px;line-height:1.2;transition:transform .2s;position:relative;text-align:left}
-.sw:hover{transform:translateY(-4px)}
+.sw{border:2px solid var(--ink);border-radius:16px;height:130px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:600;font-size:16px;line-height:1.2;transition:transform .2s;position:relative;text-align:left}
 .sw small{font-weight:400;font-size:13px;opacity:.85;display:block;margin-top:2px}
 .sw .copied{position:absolute;top:10px;right:10px;background:var(--white);color:var(--ink);font-size:12px;padding:1px 9px;border-radius:99px;border:1.5px solid var(--ink);opacity:0;transition:opacity .2s}
 .sw.ok .copied{opacity:1}
@@ -372,18 +371,6 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
 <header class="cover" id="top">
   <div class="cover-bg"><div class="torn-a"></div><div class="torn-b"></div><div class="pop-bar"></div></div>
 
-  <div class="sticker" style="width:80px;height:80px;left:47%;top:70px" aria-hidden="true">
-    <svg viewBox="0 0 100 100"><path d="M53 8l12 28 31 3-23 21 7 31-27-16-27 16 7-31L10 39l31-3z" fill="#141414"/><path d="M50 4l12 28 31 3-23 21 7 31-27-16-27 16 7-31L7 35l31-3z" fill="#d3d324" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></svg>
-  </div>
-  <div class="sticker" style="width:66px;height:60px;left:7%;bottom:56px;rotate:-12deg" aria-hidden="true">
-    <svg viewBox="0 0 100 90"><path d="M53 89S9 61 9 31A22 22 0 0 1 53 21a22 22 0 0 1 44 10c0 30-44 58-44 58z" fill="#141414"/><path d="M50 86S6 58 6 28A22 22 0 0 1 50 18a22 22 0 0 1 44 10c0 30-44 58-44 58z" fill="#ff7bac" stroke="#141414" stroke-width="3"/></svg>
-  </div>
-  <div class="sticker" style="width:70px;height:70px;right:15%;top:14px;rotate:12deg" aria-hidden="true">
-    <svg viewBox="0 0 100 100"><circle cx="53" cy="53" r="44" fill="#141414"/><circle cx="50" cy="50" r="44" fill="#66a7ce" stroke="#141414" stroke-width="3"/><text x="50" y="58" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="24" fill="#141414">2026</text></svg>
-  </div>
-  <div class="sticker photo" style="width:92px;left:39%;bottom:40px;rotate:-8deg;background:#fff;padding:6px 6px 16px;border:2px solid #141414;border-radius:5px" aria-hidden="true">
-    <img src="img/ch521ac-afmetingen.jpg" alt="" draggable="false">
-  </div>
 
   <div class="wrap">
     <div class="cover-grid">
@@ -392,7 +379,6 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
         <h1>STAGE<br>Magazine<span class="script">mijn stage bij VONROC</span></h1>
         <div class="buzz"><span>Leerzaam</span><span>Uitdagend</span><span>Photoshop</span><span>Huisstijl</span><span>Groei</span></div>
         <p class="lead">Dit is mijn reflectieverslag over mijn stage bij VONROC. Ik heb er een soort magazine van gemaakt, dat leek me leuker dan een gewoon verslag. Opleiding Mediavormgeving, CIBAP.</p>
-        <span class="drag-hint">✋ je kan de stickers verslepen</span>
       </div>
       <figure class="cover-photo">
         <div class="frame"><img src="img/ai-sfeerbeeld-1.jpg" alt="AI-sfeerbeeld van een VONROC-bolderkar op een oprit, gemaakt tijdens mijn stage"></div>
@@ -432,13 +418,13 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
     <div class="grid g2" style="margin-top:28px">
       <div class="card s-tang reveal">
         <span class="label">Wat doen zij?</span>
-        <h3>Gereedschap &amp; meer</h3>
-        <p>VONROC verkoopt vooral gereedschap en producten voor in en rond het huis. Denk aan boormachines, tuinmachines en andere klusproducten. Ik heb zelf ook veel kachels bewerkt, dus het is best breed.</p>
+        <h3>Vier categorieën</h3>
+        <p>VONROC verkoopt producten voor in en rond het huis. Alles is verdeeld in vier categorieën: Home, Garden, Water en Tools. Denk aan boormachines, tuinmachines, kachels en andere klusproducten.</p>
         <div class="prod">
-          <div><svg viewBox="0 0 32 32"><path d="M4 12h14v7H4zM18 14h5l5 1.5v1L23 18h-5M8 19v7h5v-7"/></svg>Boor&shy;machines</div>
-          <div><svg viewBox="0 0 32 32"><path d="M16 29V16M16 16c-6 0-8-4-8-10 6 0 8 4 8 10zm0 0c6 0 8-4 8-10-6 0-8 4-8 10z"/></svg>Tuin&shy;machines</div>
-          <div><svg viewBox="0 0 32 32"><path d="M5 27l12-12M17 4l11 11-4 4L13 8z"/></svg>Klus&shy;spullen</div>
-          <div><svg viewBox="0 0 32 32"><rect x="5" y="9" width="22" height="14" rx="2"/><path d="M9 13v6M13 13v6M17 13v6M21 13v6M8 23v4M24 23v4"/></svg>Kachels</div>
+          <div><svg viewBox="0 0 32 32"><path d="M4 15L16 5l12 10M7 13v14h18V13M13 27v-8h6v8"/></svg>Home</div>
+          <div><svg viewBox="0 0 32 32"><path d="M16 29V16M16 16c-6 0-8-4-8-10 6 0 8 4 8 10zm0 0c6 0 8-4 8-10-6 0-8 4-8 10z"/></svg>Garden</div>
+          <div><svg viewBox="0 0 32 32"><path d="M16 4s9 10 9 16a9 9 0 0 1-18 0c0-6 9-16 9-16z"/></svg>Water</div>
+          <div><svg viewBox="0 0 32 32"><path d="M20 4a6 6 0 0 0-5.6 8.2L4 22.6 9.4 28l10.4-10.4A6 6 0 0 0 28 12l-3.5 3.5-4-4L24 8a6 6 0 0 0-4-4z"/></svg>Tools</div>
         </div>
       </div>
 
@@ -495,12 +481,12 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
 
     <div class="card reveal" style="margin-top:26px">
       <span class="label">De huisstijl van VONROC</span>
-      <h3>Klik op een kleur om de code te kopiëren</h3>
+      <h3>Kleuren van VONROC</h3>
       <p>Ik merkte hoe belangrijk het is dat kleuren, lettertypes en andere onderdelen goed bij elkaar passen. Zo blijft het merk <b>herkenbaar</b>, ook als je VONROC op verschillende plekken online tegenkomt.</p>
       <div class="swatches">
-        <button class="sw" style="background:var(--v-teal);color:#fff" data-hex="#134A42"><span class="copied">gekopieerd!</span><span>VONROC teal<small>#134A42 · de kleur uit het logo, voor titels en maten</small></span></button>
-        <button class="sw" style="background:var(--v-dark);color:#fff" data-hex="#2D2D2D"><span class="copied">gekopieerd!</span><span>Antraciet<small>#2D2D2D · producten &amp; tekst</small></span></button>
-        <button class="sw" style="background:#fff" data-hex="#FFFFFF"><span class="copied">gekopieerd!</span><span>Wit<small>#FFFFFF · rust &amp; ruimte</small></span></button>
+        <div class="sw" style="background:var(--v-teal);color:#fff"><span>VONROC teal<small>#134A42 · de kleur uit het logo, voor titels en maten</small></span></div>
+        <div class="sw" style="background:var(--v-dark);color:#fff"><span>Antraciet<small>#2D2D2D · producten &amp; tekst</small></span></div>
+        <div class="sw" style="background:#fff"><span>Wit<small>#FFFFFF · rust &amp; ruimte</small></span></div>
       </div>
       <div class="grid g2" style="margin-top:24px;gap:24px">
         <div>
@@ -684,7 +670,7 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
         <p style="font-size:15px;color:var(--muted)">Hoe ik mezelf inschat: begin vs. eind van mijn stage</p>
         <div class="bar"><div class="bar-top"><span>Vragen durven stellen</span></div><div class="track"><div class="fill after" data-w="80"></div><div class="fill before" data-w="25"></div></div></div>
         <div class="bar"><div class="bar-top"><span>Zelfstandigheid</span></div><div class="track"><div class="fill after" data-w="80"></div><div class="fill before" data-w="30"></div></div></div>
-        <div class="bar"><div class="bar-top"><span>Photoshop</span></div><div class="track"><div class="fill after" data-w="78"></div><div class="fill before" data-w="35"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>Photoshop</span></div><div class="track"><div class="fill after" data-w="78"></div><div class="fill before" data-w="0"></div></div></div>
         <div class="bar"><div class="bar-top"><span>Werken in een huisstijl</span></div><div class="track"><div class="fill after" data-w="82"></div><div class="fill before" data-w="20"></div></div></div>
         <div class="bar"><div class="bar-top"><span>AI-sfeerbeelden</span></div><div class="track"><div class="fill after" data-w="75"></div><div class="fill before" data-w="5"></div></div></div>
         <div class="bar"><div class="bar-top"><span>Zelfvertrouwen</span></div><div class="track"><div class="fill after" data-w="65"></div><div class="fill before" data-w="25"></div></div></div>
@@ -857,7 +843,6 @@ $$('.sticker').forEach(st=>{let sx=0,sy=0,tx=0,ty=0,bx=0,by=0,drag=false;
   const end=()=>{drag=false;st.style.zIndex=5};
   st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end)});
 
-$$('.sw').forEach(b=>b.addEventListener('click',()=>{try{navigator.clipboard.writeText(b.dataset.hex)}catch(e){}b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200)}));
 
 const tl=$('#tl');let down=false,startX=0,startS=0;
 tl.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;startX=e.clientX;startS=tl.scrollLeft;tl.classList.add('drag')});
