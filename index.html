@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAGE Magazine – VONROC</title>
+<meta name="description" content="Mijn reflectieverslag als magazine over mijn stage bij VONROC in Zwolle – opleiding Mediavormgeving, CIBAP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Ms+Madi&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414;
+  --white:#ffffff;
+  --paper:#f5f5f3;
+  --gray:#e6e6e3;
+  --muted:#5e5e5b;
+  --rasp:#ff7bac;
+  --tang:#ffb452;
+  --jean:#66a7ce;
+  --kiwi:#d3d324;
+  --v-teal:#134a42;
+  --v-dark:#2d2d2d;
+  --sans:'Outfit',system-ui,sans-serif;
+  --script:'Ms Madi',cursive;
+  --r:20px;
+  --shadow:4px 4px 0 var(--ink);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--white);color:var(--ink);font-size:18px;line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.03em;line-height:1}
+b,strong{font-weight:600}
+button{font-family:inherit;color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+::selection{background:var(--kiwi)}
+.script{font-family:var(--script);font-weight:400;letter-spacing:0;line-height:.9}
+
+nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.mast{font-weight:900;font-size:24px;letter-spacing:-.05em;text-decoration:none;color:var(--ink)}
+.mast span{color:var(--rasp)}
+nav ul{display:flex;list-style:none;gap:8px}
+nav ul a{display:block;text-decoration:none;font-weight:600;font-size:15px;padding:6px 14px;border:2px solid var(--ink);border-radius:99px;background:var(--white);color:var(--ink);transition:transform .15s,background .15s}
+nav ul a:hover{transform:translateY(-2px)}
+nav ul a.active{background:var(--ink);color:var(--white)}
+.progress{position:absolute;left:0;bottom:-2px;height:4px;width:0;background:linear-gradient(90deg,var(--rasp),var(--tang),var(--kiwi),var(--jean))}
+
+.sticker{position:absolute;z-index:5;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
+.sticker:active{cursor:grabbing}
+.sticker svg,.sticker img{width:100%;height:100%;display:block;pointer-events:none}
+.drag-hint{font-weight:500;font-size:14px;display:inline-flex;gap:6px;align-items:center;border:1.5px dashed var(--ink);padding:3px 12px;border-radius:99px;margin-top:22px}
+
+/* cover */
+.cover{position:relative;padding:50px 0 110px;overflow:hidden;background:var(--paper)}
+.cover-bg{position:absolute;inset:0;pointer-events:none}
+.torn-a{position:absolute;left:-5%;top:-20px;width:62%;height:250px;background:var(--white);clip-path:polygon(0 0,100% 0,96% 8%,92% 6%,88% 14%,83% 12%,79% 22%,74% 20%,70% 30%,64% 28%,60% 38%,55% 36%,50% 47%,44% 45%,39% 56%,33% 54%,28% 64%,22% 62%,17% 74%,11% 72%,6% 84%,0 82%)}
+.torn-b{position:absolute;right:-5%;bottom:-10px;width:56%;height:200px;background:var(--ink);clip-path:polygon(100% 100%,0 100%,4% 92%,9% 94%,14% 84%,19% 86%,24% 76%,30% 78%,35% 66%,41% 68%,46% 56%,52% 58%,57% 46%,63% 48%,68% 36%,74% 38%,79% 26%,85% 28%,90% 16%,95% 18%,100% 6%)}
+.pop-bar{position:absolute;right:6%;top:0;width:54px;height:120px;background:var(--rasp)}
+.cover .wrap{position:relative;z-index:2}
+.cover-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.issue{font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:13px}
+.cover h1{font-size:clamp(64px,11vw,148px);font-weight:900;letter-spacing:-.06em;line-height:.88;margin:10px 0 4px}
+.cover h1 .script{display:block;font-size:.48em;color:var(--rasp);margin:10px 0 0 6px}
+.buzz{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.buzz span{font-weight:600;font-size:14px;padding:5px 14px;border-radius:99px;border:2px solid var(--ink);background:var(--white)}
+.buzz span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--rasp)}
+.buzz span:nth-child(2)::before{background:var(--tang)}
+.buzz span:nth-child(3)::before{background:var(--jean)}
+.buzz span:nth-child(4)::before{background:var(--kiwi)}
+.buzz span:nth-child(5)::before{background:var(--ink)}
+.lead{font-size:19px;max-width:540px}
+.cover-photo{position:relative;rotate:2deg}
+.cover-photo .frame{background:var(--white);padding:12px 12px 50px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);border-radius:6px}
+.cover-photo img{aspect-ratio:9/8;object-fit:cover;border-radius:2px}
+.cover-photo figcaption{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:var(--script);font-size:30px;line-height:1}
+.coverline{position:absolute;font-weight:800;letter-spacing:-.03em;font-size:19px;line-height:1.05;padding:10px 14px;border:2px solid var(--ink);border-radius:14px;z-index:3;background:var(--white)}
+.cl1{left:-46px;top:30px;rotate:-6deg;background:var(--kiwi)}
+.cl2{right:-20px;bottom:86px;rotate:5deg;background:var(--ink);color:var(--white)}
+.cl3{left:-26px;bottom:-18px;rotate:-3deg;font-size:16px;background:var(--tang)}
+
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:46px}
+.toc a{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--ink);background:var(--white);border:2px solid var(--ink);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.toc a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.toc b{font-weight:900;font-size:30px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink);flex-shrink:0}
+.toc a:nth-child(1) b{background:var(--rasp)}
+.toc a:nth-child(2) b{background:var(--jean)}
+.toc a:nth-child(3) b{background:var(--kiwi)}
+.toc span{font-weight:700;font-size:20px;line-height:1.2;letter-spacing:-.02em}
+.toc small{display:block;font-weight:400;font-size:14px;color:var(--muted);letter-spacing:0}
+
+/* chapters */
+.chapter{position:relative;padding:110px 0 80px}
+.ch1,.ch3{background:var(--white)}
+.ch2{background:var(--paper)}
+.tear{position:absolute;left:0;right:0;top:-1px;height:30px;pointer-events:none}
+.tear svg{width:100%;height:100%;display:block}
+.ch-head{position:relative;margin-bottom:50px}
+.ch-tag{display:inline-block;font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;background:var(--ink);color:var(--white);padding:5px 14px;border-radius:99px}
+.ch-head h2{font-size:clamp(56px,10vw,124px);font-weight:900;letter-spacing:-.06em;margin-top:14px;line-height:.9}
+.ch-head h2 .script{font-size:.5em;margin-left:10px;font-weight:400}
+.ch1 .ch-head h2 .script{color:var(--rasp)}
+.ch2 .ch-head h2 .script{color:var(--jean)}
+.ch3 .ch-head h2 .script{color:var(--tang)}
+.ch-head p.intro{font-size:20px;max-width:640px;margin-top:12px}
+.ch-num{position:absolute;right:0;top:-30px;font-weight:900;font-size:clamp(120px,20vw,250px);letter-spacing:-.06em;line-height:1;color:transparent;-webkit-text-stroke:2px var(--gray);pointer-events:none}
+
+.sub{display:flex;align-items:center;gap:14px;font-size:clamp(30px,4.4vw,44px);font-weight:800;letter-spacing:-.04em;margin:80px 0 26px;flex-wrap:wrap}
+.sub .q-no{font-size:14px;font-weight:600;letter-spacing:0;background:var(--kiwi);border:2px solid var(--ink);border-radius:99px;padding:3px 12px;white-space:nowrap}
+.sub .script{color:var(--rasp);font-size:1.15em;font-weight:400}
+
+/* cards: wit/zwart, kleur als pop via schaduw */
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{position:relative;background:var(--white);border:2px solid var(--ink);border-radius:var(--r);padding:28px;box-shadow:var(--shadow)}
+.card h3{font-size:30px;margin-bottom:10px}
+.card h4{font-size:22px;margin-bottom:8px;letter-spacing:-.02em}
+.card p+p{margin-top:12px}
+.label{display:inline-block;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:2px 11px;border:1.5px solid var(--ink);border-radius:99px;margin-bottom:12px;background:var(--white);color:var(--ink)}
+.s-rasp{box-shadow:6px 6px 0 var(--rasp)}
+.s-tang{box-shadow:6px 6px 0 var(--tang)}
+.s-jean{box-shadow:6px 6px 0 var(--jean)}
+.s-kiwi{box-shadow:6px 6px 0 var(--kiwi)}
+.s-rasp .label{background:var(--rasp)}
+.s-tang .label{background:var(--tang)}
+.s-jean .label{background:var(--jean)}
+.s-kiwi .label{background:var(--kiwi)}
+.c-ink{background:var(--ink);color:var(--white)}
+.c-paper{background:var(--paper)}
+.tilt-l{rotate:-.8deg}.tilt-r{rotate:.8deg}
+
+.stat{text-align:center;padding:26px 16px}
+.stat .big{font-weight:900;font-size:clamp(42px,5.6vw,60px);letter-spacing:-.05em;line-height:1}
+.stat .lbl{font-weight:700;font-size:17px;margin-top:8px;line-height:1.25}
+.stat small{display:block;font-size:14px;opacity:.8;margin-top:4px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);margin-bottom:10px}
+
+.prod{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.prod div{background:var(--white);border:1.5px solid var(--ink);border-radius:14px;padding:12px 6px;text-align:center;font-weight:600;font-size:14px;line-height:1.2;transition:transform .2s,background .2s}
+.prod div:hover{transform:translateY(-3px);background:var(--tang)}
+.prod svg{width:30px;height:30px;margin:0 auto 6px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:16px}
+.dots span{aspect-ratio:1;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .3s}
+.dots.in span{transform:scale(1)}
+.map{margin-top:16px;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper)}
+
+.swatches{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:18px}
+.sw{border:2px solid var(--ink);border-radius:16px;height:130px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;font-weight:600;font-size:16px;line-height:1.2;transition:transform .2s;position:relative;text-align:left}
+.sw:hover{transform:translateY(-4px)}
+.sw small{font-weight:400;font-size:13px;opacity:.85;display:block;margin-top:2px}
+.sw .copied{position:absolute;top:10px;right:10px;background:var(--white);color:var(--ink);font-size:12px;padding:1px 9px;border-radius:99px;border:1.5px solid var(--ink);opacity:0;transition:opacity .2s}
+.sw.ok .copied{opacity:1}
+.rules{list-style:none;margin-top:10px}
+.rules li{display:flex;gap:12px;padding:9px 0;border-bottom:1.5px dashed rgba(20,20,20,.18);font-size:16.5px;line-height:1.45}
+.rules li:last-child{border:0}
+.rules li::before{flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:1.5px solid var(--ink);margin-top:1px;color:var(--ink)}
+.rules.yes li::before{content:"✓";background:var(--v-teal);color:#fff;border-color:var(--v-teal)}
+.rules.no li::before{content:"✕";background:var(--rasp)}
+.rules.arrow li::before{content:"→";background:var(--jean)}
+.rules.star li::before{content:"★";background:var(--kiwi)}
+
+/* leerdoelen */
+.goal{display:flex;flex-direction:column;gap:10px;transition:transform .2s}
+.goal:hover{transform:translateY(-4px)}
+.goal .n{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:20px}
+.goal h4{font-size:23px;margin:4px 0 0}
+.goal .aim{font-weight:600;font-size:15.5px;line-height:1.4}
+.goal .how{font-size:15.5px;line-height:1.5;border-top:1.5px dashed rgba(20,20,20,.25);padding-top:10px}
+.goal .how b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+
+/* tijdlijn */
+.tl-wrap{position:relative;margin:0 -20px}
+.tl{display:flex;gap:18px;overflow-x:auto;padding:12px 20px 26px;scroll-snap-type:x mandatory;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+.tl.drag{cursor:grabbing;scroll-snap-type:none}
+.tl-item{flex:0 0 260px;scroll-snap-align:start;background:var(--white);border:2px solid var(--ink);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);position:relative}
+.tl-item::before{content:"";position:absolute;top:18px;right:18px;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);background:var(--rasp)}
+.tl-item:nth-child(4n+2)::before{background:var(--tang)}
+.tl-item:nth-child(4n+3)::before{background:var(--jean)}
+.tl-item:nth-child(4n+4)::before{background:var(--kiwi)}
+.tl-date{font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.tl-item h4{font-size:21px;margin:6px 0 6px;letter-spacing:-.02em}
+.tl-item p{font-size:15px;line-height:1.5}
+.sku{display:inline-block;font-weight:600;font-size:11.5px;background:var(--ink);color:var(--white);padding:1px 8px;border-radius:6px;margin:8px 4px 0 0}
+.tl-bar{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.tl-hint{font-weight:500;font-size:15px}
+.tl-btns{display:flex;gap:8px;margin-left:auto}
+.tl-btns button{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:var(--white);font-size:18px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.tl-btns button:active{transform:translate(2px,2px);box-shadow:none}
+
+/* galerij */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{font-weight:600;font-size:15px;padding:6px 16px;border-radius:99px;border:2px solid var(--ink);background:var(--white);cursor:pointer}
+.filters button.on{background:var(--ink);color:var(--white)}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+.shot{position:relative;background:var(--white);border:2px solid var(--ink);border-radius:14px;padding:9px 9px 0;box-shadow:var(--shadow);cursor:zoom-in;transition:transform .25s;text-align:left}
+.shot:nth-child(odd){rotate:-1deg}.shot:nth-child(even){rotate:1deg}
+.shot:hover{transform:scale(1.03);rotate:0deg;z-index:2}
+.shot img{border-radius:8px;aspect-ratio:1;object-fit:cover;width:100%;background:#ece5da}
+.shot.wide{grid-column:span 2}
+.shot.wide img{aspect-ratio:2/1;object-position:center 40%}
+.shot .cap{font-weight:700;font-size:15px;padding:9px 4px 11px;line-height:1.2}
+.shot .cap small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.shot.hide{display:none}
+.tape{position:absolute;top:-11px;left:50%;translate:-50% 0;width:84px;height:22px;background:rgba(255,123,172,.75);rotate:-4deg;z-index:2}
+.shot:nth-child(4n+2) .tape{background:rgba(255,180,82,.8);rotate:5deg}
+.shot:nth-child(4n+3) .tape{background:rgba(102,167,206,.75)}
+.shot:nth-child(4n+4) .tape{background:rgba(211,211,36,.75);rotate:3deg}
+.g-note{grid-column:span 2;align-self:stretch;background:var(--ink);color:var(--white);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;rotate:-.6deg}
+.g-note b{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.g-note .script{font-size:38px;color:var(--kiwi);margin:4px 0 10px}
+.g-note ul{list-style:none;font-size:15px;line-height:1.75}
+.gallery.filtered .g-note{display:none}
+
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(20,20,20,.9);display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lb-inner{max-width:min(880px,100%);display:flex;flex-direction:column;align-items:center;gap:14px}
+.lb-inner img{max-height:74vh;width:auto;border:3px solid var(--white);border-radius:10px;background:var(--white)}
+.lb-cap{color:var(--white);text-align:center;font-weight:600;font-size:18px;max-width:640px}
+.lb-cap small{display:block;font-weight:400;font-size:15px;opacity:.85}
+.lb-btn{position:absolute;width:50px;height:50px;border-radius:50%;border:2px solid var(--ink);background:var(--white);font-size:20px;cursor:pointer}
+.lb-close{top:20px;right:20px;background:var(--rasp)}
+.lb-prev{left:20px;top:50%;translate:0 -50%}
+.lb-next{right:20px;top:50%;translate:0 -50%}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.tool{border:2px solid var(--ink);border-radius:16px;padding:16px 12px;text-align:center;box-shadow:var(--shadow);transition:transform .2s;background:var(--white)}
+.tool:hover{transform:translateY(-4px) rotate(-2deg)}
+.tool .t{font-weight:900;font-size:38px;letter-spacing:-.04em;line-height:1.1}
+.tool h4{font-size:15px;margin-top:4px;letter-spacing:-.01em}
+.tool p{font-size:12.5px;line-height:1.35;margin-top:3px}
+.tool.ps{background:#001e36;color:#31a8ff}.tool.ps h4,.tool.ps p{color:#fff}
+.tool.id{background:#49021f;color:#ff3366}.tool.id h4,.tool.id p{color:#fff}
+.tool.lr{background:#001a33;color:#31c5f0}.tool.lr h4,.tool.lr p{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-weight:500;font-size:14px;padding:3px 12px;border-radius:99px;border:1.5px solid var(--ink);background:var(--white)}
+.chip:nth-child(5n+1){background:var(--kiwi)}
+
+/* begin/eind */
+.toggle{display:inline-flex;border:2px solid var(--ink);border-radius:99px;padding:3px;margin-bottom:18px}
+.toggle button{font-weight:600;font-size:15px;padding:7px 18px;border:0;border-radius:99px;background:none;cursor:pointer}
+.toggle button.on{background:var(--ink);color:var(--white)}
+.mind{display:none}
+.mind.show{display:block;animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.95);opacity:0}to{transform:none;opacity:1}}
+.thought{font-family:var(--script);font-size:clamp(38px,4.2vw,54px);line-height:1;color:var(--rasp)}
+
+/* tekstballonnen */
+.bubbles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px}
+.bub{position:relative;background:var(--white);border:2px solid var(--ink);border-radius:24px;padding:20px 22px;font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.02em;box-shadow:5px 5px 0 var(--rasp)}
+.bub::after{content:"";position:absolute;bottom:-14px;left:34px;width:22px;height:22px;background:inherit;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:skewX(30deg) rotate(45deg)}
+.bub small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:6px;letter-spacing:0}
+.bub:nth-child(1){rotate:-1deg}
+.bub:nth-child(2){rotate:1deg;box-shadow:5px 5px 0 var(--tang)}
+.bub:nth-child(3){rotate:-.5deg;box-shadow:5px 5px 0 var(--jean)}
+.bub:nth-child(4){rotate:1deg;box-shadow:5px 5px 0 var(--kiwi)}
+.bub:nth-child(5){rotate:-1deg;box-shadow:5px 5px 0 var(--tang)}
+.bub:nth-child(6){rotate:.5deg;background:var(--ink);color:var(--white);box-shadow:5px 5px 0 var(--rasp)}
+.bub:nth-child(6) small{color:#bbb}
+.bub:nth-child(6)::after{border-color:var(--ink)}
+
+/* feedback */
+.fb{display:grid;grid-template-columns:1fr auto 1fr;margin-bottom:14px}
+.fb > div{border:2px solid var(--ink);padding:14px 18px;font-size:16px;line-height:1.5}
+.fb .in{background:var(--white);border-radius:16px 0 0 16px}
+.fb .out{background:var(--paper);border-radius:0 16px 16px 0}
+.fb .arr{border-left:0;border-right:0;background:var(--rasp);display:grid;place-items:center;font-weight:800;font-size:22px;padding:0 14px}
+.fb b{display:block;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px;color:var(--muted)}
+
+/* balkjes */
+.bar{margin-top:16px}
+.bar-top{display:flex;justify-content:space-between;font-weight:600;font-size:15.5px;margin-bottom:6px}
+.track{height:18px;border:2px solid var(--ink);border-radius:99px;background:var(--white);overflow:hidden;position:relative}
+.fill{position:absolute;inset:0 auto 0 0;width:0;transition:width 1.4s cubic-bezier(.2,.9,.2,1)}
+.fill.before{background:repeating-linear-gradient(45deg,#ddd 0 5px,#f2f2f2 5px 10px);z-index:1;border-right:2px solid var(--ink)}
+.fill.after{background:var(--rasp);border-right:2px solid var(--ink)}
+.bar:nth-child(odd) .fill.after{background:var(--jean)}
+.legend{display:flex;gap:18px;font-weight:500;font-size:14px;margin-top:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);margin-right:6px;vertical-align:-2px}
+
+.big-quote{position:relative;margin-top:80px;background:var(--ink);color:var(--white);border-radius:26px;padding:60px 50px;font-weight:800;letter-spacing:-.04em;font-size:clamp(32px,4.8vw,58px);line-height:1.05;text-align:center}
+.big-quote .script{font-size:1.4em;color:var(--kiwi);font-weight:400}
+.big-quote .qm{position:absolute;top:-34px;left:40px;font-size:120px;color:var(--rasp);line-height:1;font-weight:900}
+
+/* quiz */
+.quiz{text-align:center}
+.quiz .ask{font-weight:800;font-size:clamp(28px,3.6vw,40px);letter-spacing:-.03em}
+.quiz-btns{display:flex;justify-content:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.quiz-btns button{font-weight:800;font-size:24px;padding:8px 34px;border-radius:99px;border:2px solid var(--ink);cursor:pointer;box-shadow:var(--shadow);background:var(--white);transition:transform .15s}
+.quiz-btns button:hover{transform:translate(-2px,-2px)}
+.quiz-btns .yes:hover{background:var(--kiwi)}
+.quiz-btns .no{background:var(--ink);color:var(--white)}
+.quiz-res{margin-top:18px;font-weight:600;font-size:18px;min-height:28px}
+.answer{display:none;margin-top:24px}
+.answer.show{display:grid;animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+
+.meter{display:flex;gap:8px;margin-top:16px}
+.meter span{flex:1;height:32px;border:2px solid var(--ink);border-radius:10px;background:var(--white);display:grid;place-items:center;font-size:16px}
+.meter span.on{background:var(--tang)}
+
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fact{border:2px dashed var(--ink);border-radius:18px;padding:18px;background:var(--white);font-size:15px;line-height:1.45}
+.fact .big{font-weight:900;font-size:36px;letter-spacing:-.04em;line-height:1;display:block;margin-bottom:6px}
+
+footer{background:var(--ink);color:var(--white);padding:60px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+footer .mast{color:var(--white);font-size:40px}
+footer p{font-size:15px;opacity:.8}
+footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px 18px;border-radius:99px;text-decoration:none}
+
+.reveal{opacity:0;translate:0 24px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.9,.2,1)}
+.reveal.in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;translate:none;transition:none}
+  .fill,.dots span{transition:none}
+  html{scroll-behavior:auto}
+}
+
+@media (max-width:960px){
+  .cover-grid{grid-template-columns:1fr}
+  .cover-photo{max-width:460px;margin:30px auto 0}
+  .g4,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3,.bubbles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .mast{font-size:20px}
+  nav ul{gap:5px}
+  nav ul a{padding:4px 9px;font-size:13px}
+  nav ul a .long{display:none}
+  .g2,.g3,.g4,.toc,.bubbles,.facts{grid-template-columns:1fr}
+  .gallery{gap:12px}
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{padding:22px}
+  .cl1{left:-4px;font-size:16px}.cl2{right:-4px;font-size:16px}.cl3{left:6px;font-size:14px}
+  .fb{grid-template-columns:1fr}
+  .fb .in{border-radius:16px 16px 0 0}
+  .fb .out{border-radius:0 0 16px 16px}
+  .fb .arr{border:0;border-left:2px solid var(--ink);border-right:2px solid var(--ink);padding:2px}
+  .fb .arr span{display:inline-block;rotate:90deg}
+  .big-quote{padding:50px 24px}
+  .prod{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .swatches{grid-template-columns:1fr}
+  .sw{height:96px}
+  .tip{grid-template-columns:1fr!important}
+  .lb-prev,.lb-next{top:auto;bottom:20px;translate:none}
+  .sticker.photo{display:none}
+}
+@media print{nav,.sticker,.lightbox{display:none!important}.reveal{opacity:1;translate:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="mast">STAGE<span>!</span></a>
+    <ul>
+      <li><a href="#vonroc">01 <span class="long">VONROC</span></a></li>
+      <li><a href="#ontwikkeling">02 <span class="long">Ontwikkeling</span></a></li>
+      <li><a href="#terugblik">03 <span class="long">Terugblik</span></a></li>
+    </ul>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+
+<header class="cover" id="top">
+  <div class="cover-bg"><div class="torn-a"></div><div class="torn-b"></div><div class="pop-bar"></div></div>
+
+  <div class="sticker" style="width:80px;height:80px;left:47%;top:70px" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><path d="M53 8l12 28 31 3-23 21 7 31-27-16-27 16 7-31L10 39l31-3z" fill="#141414"/><path d="M50 4l12 28 31 3-23 21 7 31-27-16-27 16 7-31L7 35l31-3z" fill="#d3d324" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="sticker" style="width:66px;height:60px;left:7%;bottom:56px;rotate:-12deg" aria-hidden="true">
+    <svg viewBox="0 0 100 90"><path d="M53 89S9 61 9 31A22 22 0 0 1 53 21a22 22 0 0 1 44 10c0 30-44 58-44 58z" fill="#141414"/><path d="M50 86S6 58 6 28A22 22 0 0 1 50 18a22 22 0 0 1 44 10c0 30-44 58-44 58z" fill="#ff7bac" stroke="#141414" stroke-width="3"/></svg>
+  </div>
+  <div class="sticker" style="width:70px;height:70px;right:15%;top:14px;rotate:12deg" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><circle cx="53" cy="53" r="44" fill="#141414"/><circle cx="50" cy="50" r="44" fill="#66a7ce" stroke="#141414" stroke-width="3"/><text x="50" y="58" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="24" fill="#141414">2026</text></svg>
+  </div>
+  <div class="sticker photo" style="width:92px;left:39%;bottom:40px;rotate:-8deg;background:#fff;padding:6px 6px 16px;border:2px solid #141414;border-radius:5px" aria-hidden="true">
+    <img src="img/ch521ac-afmetingen.jpg" alt="" draggable="false">
+  </div>
+
+  <div class="wrap">
+    <div class="cover-grid">
+      <div>
+        <div class="issue">Reflectieverslag · VONROC · najaar 2026</div>
+        <h1>STAGE<br>Magazine<span class="script">mijn stage bij VONROC</span></h1>
+        <div class="buzz"><span>Leerzaam</span><span>Uitdagend</span><span>Photoshop</span><span>Huisstijl</span><span>Groei</span></div>
+        <p class="lead">Dit is mijn reflectieverslag over mijn stage bij VONROC. Ik heb er een soort magazine van gemaakt, dat leek me leuker dan een gewoon verslag. Opleiding Mediavormgeving, CIBAP.</p>
+        <span class="drag-hint">✋ je kan de stickers verslepen</span>
+      </div>
+      <figure class="cover-photo">
+        <div class="frame"><img src="img/ai-sfeerbeeld-1.jpg" alt="AI-sfeerbeeld van een VONROC-bolderkar op een oprit, gemaakt tijdens mijn stage"></div>
+        <figcaption>zelf gemaakt met AI</figcaption>
+        <div class="coverline cl1">Van stil<br>naar sociaal</div>
+        <div class="coverline cl2">20+ producten<br>bewerkt</div>
+        <div class="coverline cl3">Photoshop skills unlocked ★</div>
+      </figure>
+    </div>
+
+    <div class="toc">
+      <a href="#vonroc"><b>1</b><span>VONROC<small>het bedrijf: wie, wat, waar</small></span></a>
+      <a href="#ontwikkeling"><b>2</b><span>Ontwikkeling<small>leerdoelen, werk &amp; groei</small></span></a>
+      <a href="#terugblik"><b>3</b><span>Terugblik<small>hoe het was &amp; wat nu</small></span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="chapter ch1" id="vonroc">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num">01</div>
+      <span class="ch-tag">Hoofdstuk 1 · Het stagebedrijf</span>
+      <h2>VONROC<span class="script">waar ik stage liep</span></h2>
+      <p class="intro">VONROC zit in Zwolle en verkoopt eigenlijk alles voor in en rond je huis. Hier staan de belangrijkste dingen even op een rijtje.</p>
+    </div>
+
+    <div class="grid g4">
+      <div class="card stat s-rasp reveal tilt-l"><span class="dot" style="background:var(--rasp)"></span><div class="big">±<span data-count="100">0</span></div><div class="lbl">medewerkers</div><small>ongeveer 100 mensen</small></div>
+      <div class="card stat c-ink reveal tilt-r"><span class="dot" style="background:var(--tang)"></span><div class="big">Zwolle</div><div class="lbl">Lingenstraat 6</div><small>hier zit VONROC</small></div>
+      <div class="card stat s-jean reveal tilt-l"><span class="dot" style="background:var(--jean)"></span><div class="big"><span data-count="13">0</span></div><div class="lbl">talen</div><small>waarin ik banners maakte</small></div>
+      <div class="card stat s-kiwi reveal tilt-r"><span class="dot" style="background:var(--kiwi)"></span><div class="big">Web</div><div class="lbl">eigen webshop</div><small>het belangrijkste verkoopkanaal</small></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:28px">
+      <div class="card s-tang reveal">
+        <span class="label">Wat doen zij?</span>
+        <h3>Gereedschap &amp; meer</h3>
+        <p>VONROC verkoopt vooral gereedschap en producten voor in en rond het huis. Denk aan boormachines, tuinmachines en andere klusproducten. Ik heb zelf ook veel kachels bewerkt, dus het is best breed.</p>
+        <div class="prod">
+          <div><svg viewBox="0 0 32 32"><path d="M4 12h14v7H4zM18 14h5l5 1.5v1L23 18h-5M8 19v7h5v-7"/></svg>Boor&shy;machines</div>
+          <div><svg viewBox="0 0 32 32"><path d="M16 29V16M16 16c-6 0-8-4-8-10 6 0 8 4 8 10zm0 0c6 0 8-4 8-10-6 0-8 4-8 10z"/></svg>Tuin&shy;machines</div>
+          <div><svg viewBox="0 0 32 32"><path d="M5 27l12-12M17 4l11 11-4 4L13 8z"/></svg>Klus&shy;spullen</div>
+          <div><svg viewBox="0 0 32 32"><rect x="5" y="9" width="22" height="14" rx="2"/><path d="M9 13v6M13 13v6M17 13v6M21 13v6M8 23v4M24 23v4"/></svg>Kachels</div>
+        </div>
+      </div>
+
+      <div class="card c-ink reveal">
+        <span class="label">Wie zijn hun klanten?</span>
+        <h3>Mensen die zelf klussen</h3>
+        <p>Ze richten zich vooral op mensen die graag zelf klussen of hun huis en tuin onderhouden.</p>
+        <p>Ze verkopen niet alleen in Nederland, maar ook aan klanten in het buitenland en zijn actief in meerdere landen. Daarom moest ik mijn banners ook in 13 talen maken.</p>
+      </div>
+
+      <div class="card s-jean reveal">
+        <span class="label">Hoe groot is het bedrijf?</span>
+        <h3>Zo'n 100 collega's</h3>
+        <p>Er werken ongeveer 100 mensen bij VONROC. Elk bolletje is één medewerker, de roze ben ik.</p>
+        <div class="dots" id="dots" aria-label="100 bolletjes, één per medewerker"></div>
+      </div>
+
+      <div class="card s-kiwi reveal">
+        <span class="label">Waar zit het bedrijf?</span>
+        <h3>Lingenstraat 6, Zwolle</h3>
+        <p>VONROC zit aan de Lingenstraat 6 in Zwolle. Van daaruit gaat alles naar klanten in Nederland en in het buitenland.</p>
+        <div class="map">
+          <svg viewBox="0 0 400 140" style="display:block;width:100%" aria-hidden="true">
+            <path d="M0 100 Q100 76 200 94 T400 78" stroke="#fff" stroke-width="16" fill="none"/>
+            <path d="M150 0 L170 140" stroke="#fff" stroke-width="12"/>
+            <path d="M290 0 L275 140" stroke="#fff" stroke-width="8"/>
+            <path d="M0 36 Q120 26 400 16" stroke="#fff" stroke-width="6" fill="none"/>
+            <circle cx="215" cy="66" r="28" fill="#ff7bac" opacity=".3"/>
+            <path d="M215 88s17-15 17-29a17 17 0 0 0-34 0c0 14 17 29 17 29z" fill="#ff7bac" stroke="#141414" stroke-width="2.5"/>
+            <circle cx="215" cy="58" r="6" fill="#fff"/>
+            <rect x="242" y="40" width="118" height="44" rx="10" fill="#fff" stroke="#141414" stroke-width="2.5"/>
+            <text x="254" y="60" font-family="Outfit, sans-serif" font-weight="800" font-size="16" fill="#141414">VONROC</text>
+            <text x="254" y="76" font-family="Outfit, sans-serif" font-size="12" fill="#141414">Lingenstraat 6</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub reveal">Online uitstraling <span class="script">&amp; huisstijl</span></h3>
+    <div class="grid g3">
+      <div class="card s-rasp reveal tilt-l">
+        <h4>🛒 Webshop centraal</h4>
+        <p>VONROC verkoopt bijna alles via de eigen webshop. Daardoor is hoe ze er online uitzien heel belangrijk.</p>
+      </div>
+      <div class="card reveal">
+        <h4>📸 Een goed beeld</h4>
+        <p>Klanten moeten online een goed beeld krijgen van de producten en het merk. Dat zie je terug in de productfoto's, de advertenties en de vormgeving van de webshop.</p>
+      </div>
+      <div class="card c-ink reveal tilt-r">
+        <h4>✏️ Mijn rol</h4>
+        <p>Hier had ik zelf ook mee te maken. Ik maakte productbeelden, banners en sfeerbeelden en moest steeds rekening houden met de huisstijl van VONROC.</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:26px">
+      <span class="label">De huisstijl van VONROC</span>
+      <h3>Klik op een kleur om de code te kopiëren</h3>
+      <p>Ik merkte hoe belangrijk het is dat kleuren, lettertypes en andere onderdelen goed bij elkaar passen. Zo blijft het merk <b>herkenbaar</b>, ook als je VONROC op verschillende plekken online tegenkomt.</p>
+      <div class="swatches">
+        <button class="sw" style="background:var(--v-teal);color:#fff" data-hex="#134A42"><span class="copied">gekopieerd!</span><span>VONROC teal<small>#134A42 · de kleur uit het logo, voor titels en maten</small></span></button>
+        <button class="sw" style="background:var(--v-dark);color:#fff" data-hex="#2D2D2D"><span class="copied">gekopieerd!</span><span>Antraciet<small>#2D2D2D · producten &amp; tekst</small></span></button>
+        <button class="sw" style="background:#fff" data-hex="#FFFFFF"><span class="copied">gekopieerd!</span><span>Wit<small>#FFFFFF · rust &amp; ruimte</small></span></button>
+      </div>
+      <div class="grid g2" style="margin-top:24px;gap:24px">
+        <div>
+          <h4>Zo moet het ✓</h4>
+          <ul class="rules yes">
+            <li>Elk productbeeld is 1600 × 1600 px en kleiner dan 1 MB</li>
+            <li>Teal gebruik je alleen voor titels en maten</li>
+            <li>Logo en beeldmerk blijven altijd samen</li>
+            <li>Altijd de productcode (SKU) erbij zetten</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Wat ik heb geleerd dat niet mag ✕</h4>
+          <ul class="rules no">
+            <li>Een oud lettertype gebruiken</li>
+            <li>Een doorzichtige foto als achtergrond</li>
+            <li>Een product spiegelen, want dan staat het logo verkeerd</li>
+            <li>Een punt achter een korte zin in een beeld</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter ch2" id="ontwikkeling">
+  <div class="tear"><svg viewBox="0 0 1200 30" preserveAspectRatio="none"><path d="M0 0H1200V16L1170 26 1140 12 1105 24 1070 10 1030 22 995 8 960 20 920 6 885 22 850 10 810 24 775 12 740 26 700 10 665 22 630 8 590 24 555 12 520 26 480 10 445 20 410 6 370 22 335 10 300 24 260 8 225 20 190 10 150 24 115 12 80 26 40 10 0 22Z" fill="#ffffff"/></svg></div>
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num">02</div>
+      <span class="ch-tag">Hoofdstuk 2 · Leerdoelen &amp; groei</span>
+      <h2>Ontwikkeling<span class="script">mijn groei</span></h2>
+      <p class="intro">Waar wilde ik aan werken, hoe heb ik dat gedaan en wat heb ik ervan geleerd?</p>
+    </div>
+
+    <h3 class="sub reveal" style="margin-top:0"><span class="q-no">vraag 1 + 2</span>Mijn leerdoelen</h3>
+    <div class="grid g4">
+      <div class="card goal s-rasp reveal">
+        <div class="n" style="background:var(--rasp)">01</div>
+        <h4>Sociale vaardigheden</h4>
+        <p class="aim">Makkelijker contact maken en overleggen met collega's.</p>
+        <p class="how"><b>Zo heb ik eraan gewerkt</b>Ik had elke dag contact met collega's en moest vaak overleggen over mijn werk. Later ging ik zelf naar collega's van marketing en vertalingen toe, in plaats van alles via mijn begeleider te doen.</p>
+      </div>
+      <div class="card goal s-tang reveal">
+        <div class="n" style="background:var(--tang)">02</div>
+        <h4>Minder onzeker</h4>
+        <p class="aim">Durven vragen stellen als ik ergens niet uitkom.</p>
+        <p class="how"><b>Zo heb ik eraan gewerkt</b>Ik moest vaak vragen stellen over mijn werk. In het begin vond ik dat spannend, maar door het gewoon te blijven doen werd het steeds makkelijker.</p>
+      </div>
+      <div class="card goal s-jean reveal">
+        <div class="n" style="background:var(--jean)">03</div>
+        <h4>Beter in Photoshop</h4>
+        <p class="aim">Meer functies leren kennen en sneller werken.</p>
+        <p class="how"><b>Zo heb ik eraan gewerkt</b>Mijn werk bestond grotendeels uit Photoshop. Omdat ik meteen echte opdrachten kreeg, moest ik steeds nieuwe functies uitzoeken.</p>
+      </div>
+      <div class="card goal s-kiwi reveal">
+        <div class="n" style="background:var(--kiwi)">04</div>
+        <h4>Werken in een huisstijl</h4>
+        <p class="aim">Ontwerpen maken die echt bij het merk passen.</p>
+        <p class="how"><b>Zo heb ik eraan gewerkt</b>Ik maakte productbeelden, banners en een poster in de huisstijl van VONROC. Bij elke feedbackronde leerde ik weer iets nieuws over wat wel en niet mag.</p>
+      </div>
+    </div>
+
+    <h3 class="sub reveal">Mijn stage in een tijdlijn</h3>
+    <div class="tl-bar reveal">
+      <span class="tl-hint">↔ sleep of scroll opzij</span>
+      <div class="tl-btns"><button id="tlPrev" aria-label="Vorige">←</button><button id="tlNext" aria-label="Volgende">→</button></div>
+    </div>
+    <div class="tl-wrap reveal">
+      <div class="tl" id="tl">
+        <div class="tl-item"><div class="tl-date">September</div><h4>Eerste opdrachten</h4><p>Productbeelden maken: "wat zit er in de doos", USP's en afmetingen. Alles 1600 × 1600 en onder 1 MB.</p><span class="sku">CH521AC</span><span class="sku">BH501AC</span></div>
+        <div class="tl-item"><div class="tl-date">Eind september</div><h4>Herfstdeals-banners</h4><p>Banners voor desktop en mobiel, en alle vertalingen in Figma.</p><span class="sku">WB802AA</span></div>
+        <div class="tl-item"><div class="tl-date">Oktober</div><h4>Poster &amp; video</h4><p>Een poster en video voor de stagemarkt. Hier kreeg ik veel feedback op de huisstijl en leerde ik wat "less is more" betekent.</p></div>
+        <div class="tl-item"><div class="tl-date">Oktober</div><h4>Eerste AI-beelden</h4><p>Mijn eerste sfeerbeelden met AI. Collega's vonden die van mij zelfs mooier dan het alternatief.</p><span class="sku">DF504AC</span></div>
+        <div class="tl-item"><div class="tl-date">20 – 23 okt</div><h4>Black Friday</h4><p>Banners, inschrijfbanners en een nieuwsbriefheader, in allemaal verschillende talen. Dit was de drukste week.</p></div>
+        <div class="tl-item"><div class="tl-date">November</div><h4>Live op de site</h4><p>Afmetingen van tafelzagen en beelden voor een ratelsleutel. Die staan nu echt online.</p><span class="sku">TS501–505AC</span><span class="sku">RW502DC</span></div>
+        <div class="tl-item"><div class="tl-date">10 november</div><h4>Tussenbeoordeling</h4><p>Met mijn begeleider gekeken wat goed ging en waar ik nog aan kon werken.</p></div>
+        <div class="tl-item"><div class="tl-date">November</div><h4>Bolderkarren</h4><p>AI-sfeerbeelden van bolderkarren, bijvoorbeeld in de kofferbak. Die zijn goedgekeurd.</p><span class="sku">HC501–503XX</span></div>
+        <div class="tl-item"><div class="tl-date">Eind november</div><h4>Eigen extra opdracht</h4><p>Zelf een marktonderzoek en fotobriefing gemaakt voor een nieuwe stofzuiger. Dat had ik in het begin niet gedurfd.</p><span class="sku">VC509AC</span></div>
+      </div>
+    </div>
+
+    <h3 class="sub reveal">Mijn werk</h3>
+    <div class="filters reveal" id="filters">
+      <button class="on" data-f="all">Alles</button>
+      <button data-f="product">Productbeelden</button>
+      <button data-f="ai">AI-sfeerbeelden</button>
+    </div>
+    <div class="gallery reveal" id="gallery">
+      <button class="shot wide" data-cat="ai" data-cap="AI-sfeerbeeld · bolderkar" data-sub="Gemaakt met Higgsfield en daarna afgemaakt in Photoshop. Ik heb zo lang gedaan over de handen, AI gaf de hele tijd twee rechterhanden."><span class="tape"></span><img src="img/ai-sfeerbeeld-1.jpg" alt="AI-sfeerbeeld van een bolderkar op een oprit" loading="lazy"><div class="cap">AI-sfeerbeeld · bolderkar<small>Higgsfield + Photoshop</small></div></button>
+      <button class="shot" data-cat="product" data-cap="Afmetingen · CH521AC" data-sub="Maten in het teal van de huisstijl. Feedback die ik kreeg: lijnen precies uitlijnen en de tekst centreren."><span class="tape"></span><img src="img/ch521ac-afmetingen.jpg" alt="Afmetingenbeeld van een elektrische kachel" loading="lazy"><div class="cap">Afmetingen<small>CH521AC</small></div></button>
+      <button class="shot" data-cat="product" data-cap="Wat zit er in de doos · BH501AC" data-sub="Alle onderdelen netjes naast elkaar, zodat je meteen ziet wat je krijgt."><span class="tape"></span><img src="img/bh501ac-in-de-doos.jpg" alt="Wat zit er in de doos: kachel met afstandsbediening en schroeven" loading="lazy"><div class="cap">In de doos<small>BH501AC beige</small></div></button>
+      <button class="shot" data-cat="product" data-cap="Detail-USP · CH521AC" data-sub="Een close-up van het display, om één voordeel van het product te laten zien."><span class="tape"></span><img src="img/ch521ac-single-usp.jpg" alt="Close-up van het display van een kachel" loading="lazy"><div class="cap">Detail-USP<small>CH521AC</small></div></button>
+      <button class="shot" data-cat="product" data-cap="Wat zit er in de doos · CH521AC" data-sub="Kachel met losse ophangbeugels, in de vaste VONROC-opmaak."><span class="tape"></span><img src="img/ch521ac-in-de-doos.jpg" alt="Kachel met ophangbeugels" loading="lazy"><div class="cap">In de doos<small>CH521AC zwart</small></div></button>
+      <button class="shot wide" data-cat="ai" data-cap="AI-sfeerbeeld · kofferbak" data-sub="Laat zien dat de bolderkar inklapbaar is en in je auto past. Wat ik leerde: 'realistic' in je prompt zetten en de persoon goed beschrijven."><span class="tape"></span><img src="img/ai-sfeerbeeld-2.jpg" alt="AI-sfeerbeeld: vrouw zet bolderkar in de kofferbak" loading="lazy"><div class="cap">AI-sfeerbeeld · kofferbak<small>Higgsfield + Photoshop</small></div></button>
+      <button class="shot" data-cat="product" data-cap="USP-beeld · BH501AC" data-sub="Zwevend product met schaduw, met ruimte voor de USP-teksten."><span class="tape"></span><img src="img/bh501ac-usp.jpg" alt="Zwevende wandkachel" loading="lazy"><div class="cap">USP-beeld<small>BH501AC beige</small></div></button>
+      <button class="shot" data-cat="product" data-cap="USP-beeld · CH521AC" data-sub="Product in de hoek, zodat er veel ruimte is voor tekst."><span class="tape"></span><img src="img/ch521ac-usp.jpg" alt="Kachel op wieltjes" loading="lazy"><div class="cap">USP-beeld<small>CH521AC zwart</small></div></button>
+      <div class="g-note"><b>Productbeelden</b><span class="script">voor de webshop</span><ul><li>→ 1600 × 1600 px</li><li>→ kleiner dan 1 MB</li><li>→ altijd met SKU</li></ul></div>
+    </div>
+
+    <h3 class="sub reveal">Mijn tools</h3>
+    <div class="tools">
+      <div class="tool ps reveal"><div class="t">Ps</div><h4>Photoshop</h4><p>bijna elke dag</p></div>
+      <div class="tool id reveal"><div class="t">Id</div><h4>InDesign</h4><p>afmetingen &amp; poster</p></div>
+      <div class="tool reveal" style="background:var(--jean)"><div class="t">Fg</div><h4>Figma</h4><p>banners &amp; vertalingen</p></div>
+      <div class="tool reveal" style="background:var(--rasp)"><div class="t">AI</div><h4>Higgsfield</h4><p>sfeerbeelden</p></div>
+      <div class="tool reveal" style="background:var(--kiwi)"><div class="t">GPT</div><h4>ChatGPT</h4><p>prompts &amp; vertalen</p></div>
+      <div class="tool lr reveal"><div class="t">Lr</div><h4>Lightroom</h4><p>foto's bewerken</p></div>
+    </div>
+    <div class="card reveal" style="margin-top:22px">
+      <h4>Nieuwe dingen die ik in Photoshop heb geleerd</h4>
+      <div class="chips">
+        <span class="chip">Uitknipmaskers</span><span class="chip">Pen tool</span><span class="chip">Clone stamp</span><span class="chip">Generative Fill</span><span class="chip">Camera Raw</span><span class="chip">Selectieve kleur</span><span class="chip">Gaussiaans vervagen</span><span class="chip">Motion blur</span><span class="chip">Ruisreductie</span><span class="chip">Vervormen</span><span class="chip">Schaduwen maken</span><span class="chip">Stof &amp; vegen weghalen</span><span class="chip">PNG-24 export</span>
+      </div>
+    </div>
+
+    <h3 class="sub reveal"><span class="q-no">vraag 3</span>Wat ging goed?</h3>
+    <div class="grid g2">
+      <div class="card s-kiwi reveal tilt-l">
+        <h3>Steeds zelfstandiger</h3>
+        <ul class="rules star">
+          <li>Ik pakte mijn werkzaamheden snel op en werd steeds zelfstandiger.</li>
+          <li>Mijn onzekerheid werd steeds minder.</li>
+          <li>Ik ging steeds makkelijker zelf naar collega's toe.</li>
+          <li>Ik heb grote stappen gezet in Photoshop. Door echte opdrachten leer je veel sneller dan wanneer je alleen de basis oefent.</li>
+        </ul>
+      </div>
+      <div class="card s-rasp reveal tilt-r">
+        <span class="label">Begin vs. eind</span>
+        <h3>Wat dacht ik toen?</h3>
+        <div class="toggle" role="tablist">
+          <button class="on" data-m="begin">Begin stage</button>
+          <button data-m="eind">Eind stage</button>
+        </div>
+        <div class="mind show" data-mind="begin">
+          <p class="thought">"Had ik dit niet zelf kunnen uitzoeken? Val ik ze niet lastig?"</p>
+          <p style="margin-top:14px">In het begin vond ik het spannend om naar collega's toe te stappen. Ik was bang dat ik vragen stelde die ik ook zelf had kunnen uitzoeken, of dat ik mensen lastigviel.</p>
+        </div>
+        <div class="mind" data-mind="eind">
+          <p class="thought">"Vragen stellen is gewoon normaal, je leert er juist van."</p>
+          <p style="margin-top:14px">Uiteindelijk merkte ik dat collega's het juist normaal en fijn vinden als je iets vraagt wat niet duidelijk is. Daardoor durfde ik steeds makkelijker contact te zoeken en werd ik zelfstandiger.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub reveal">Wat collega's zeiden</h3>
+    <div class="bubbles">
+      <div class="bub reveal">"Good job, netjes opgepakt"<small>→ na een opdracht</small></div>
+      <div class="bub reveal">"Ziet er rete strak uit"<small>→ over mijn ontwerp</small></div>
+      <div class="bub reveal">"Bewerken gaat je goed af"<small>→ over mijn Photoshop-werk</small></div>
+      <div class="bub reveal">"Je communiceert goed, hoor ik ook van collega's"<small>→ van mijn begeleider</small></div>
+      <div class="bub reveal">"Je bent al een paar stappen verder"<small>→ over mijn poster</small></div>
+      <div class="bub reveal">"Heb vertrouwen in je kunnen"<small>→ de beste tip die ik kreeg</small></div>
+    </div>
+
+    <h3 class="sub reveal"><span class="q-no">vraag 4</span>Wat kon beter?</h3>
+    <div class="grid g2">
+      <div class="card s-tang reveal">
+        <h4>⚡ Sneller in Photoshop</h4>
+        <p>Sommige dingen kan ik nog een stuk sneller doen als ik meer functies en sneltoetsen ken.</p>
+      </div>
+      <div class="card c-ink reveal">
+        <h4>💪 Zelfvertrouwen</h4>
+        <p>Hier wil ik aan blijven werken, zodat ik in nieuwe situaties makkelijker op mensen afstap en meer op mezelf vertrouw.</p>
+      </div>
+    </div>
+    <div class="card reveal" style="margin-top:22px">
+      <span class="label">Feedback → wat ik ermee deed</span>
+      <h3 style="margin-bottom:18px">Leren van feedback</h3>
+      <div class="fb"><div class="in"><b>Feedback</b>"Dit is niet de huisstijl nog van VONROC" (over mijn poster)</div><div class="arr"><span>→</span></div><div class="out"><b>Wat ik deed</b>Logo en beeldmerk weer samen, teal alleen voor titels en het goede lettertype. Daarna kreeg ik: "je bent al een paar stappen verder".</div></div>
+      <div class="fb"><div class="in"><b>Feedback</b>Het logo stond scheef en de cm-tekst was niet gecentreerd</div><div class="arr"><span>→</span></div><div class="out"><b>Wat ik deed</b>Nu zoom ik altijd even in en check ik de hulplijnen voordat ik iets inlever.</div></div>
+      <div class="fb"><div class="in"><b>Feedback</b>Zwart-witlaag niet als uitknipmasker, en nog stof en vegen op het product</div><div class="arr"><span>→</span></div><div class="out"><b>Wat ik deed</b>Ik werk nu met een vaste volgorde en check de standaard lagen voordat ik iets opsla.</div></div>
+      <div class="fb"><div class="in"><b>Feedback</b>Probeer eerst zelf na te denken: welke feedback zou ik geven?</div><div class="arr"><span>→</span></div><div class="out"><b>Wat ik deed</b>Ik kijk nu kritischer naar mijn eigen werk voordat ik het laat zien.</div></div>
+    </div>
+
+    <h3 class="sub reveal"><span class="q-no">vraag 5</span>Wat heb ik geleerd?</h3>
+    <div class="grid g2">
+      <div class="card reveal">
+        <span class="label">Mijn groei</span>
+        <h3>Begin → eind</h3>
+        <p style="font-size:15px;color:var(--muted)">Hoe ik mezelf inschat: begin vs. eind van mijn stage</p>
+        <div class="bar"><div class="bar-top"><span>Vragen durven stellen</span></div><div class="track"><div class="fill after" data-w="80"></div><div class="fill before" data-w="25"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>Zelfstandigheid</span></div><div class="track"><div class="fill after" data-w="80"></div><div class="fill before" data-w="30"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>Photoshop</span></div><div class="track"><div class="fill after" data-w="78"></div><div class="fill before" data-w="35"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>Werken in een huisstijl</span></div><div class="track"><div class="fill after" data-w="82"></div><div class="fill before" data-w="20"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>AI-sfeerbeelden</span></div><div class="track"><div class="fill after" data-w="75"></div><div class="fill before" data-w="5"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>Zelfvertrouwen</span></div><div class="track"><div class="fill after" data-w="65"></div><div class="fill before" data-w="25"></div></div></div>
+        <div class="legend"><span><i style="background:#e6e6e6"></i>Begin</span><span><i style="background:var(--rasp)"></i>Eind</span></div>
+      </div>
+      <div class="grid" style="gap:22px">
+        <div class="card s-jean reveal tilt-r">
+          <h4>💡 Onzekerheid hield me tegen</h4>
+          <p>Mijn onzekerheid hield me soms meer tegen dan nodig was.</p>
+        </div>
+        <div class="card s-rasp reveal tilt-l">
+          <h4>🎨 Meer dan een mooi ontwerp</h4>
+          <p>Bij een huisstijl gaat het niet alleen om een mooi ontwerp, maar ook om herkenbaarheid en consistentie. Kleuren, lettertypes en vormgeving bepalen samen hoe een merk eruitziet.</p>
+        </div>
+        <div class="card s-kiwi reveal tilt-r">
+          <h4>🌱 Fouten maken mag</h4>
+          <p>Fouten maken, vragen stellen en nieuwe dingen proberen helpt juist om te groeien. Door uit mijn comfortzone te stappen ben ik beter geworden in Photoshop en zekerder in het contact met anderen.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="big-quote reveal"><span class="qm">"</span>Ik kan vaak <span class="script">meer</span> dan ik vooraf zelf denk.</div>
+  </div>
+</section>
+
+<section class="chapter ch3" id="terugblik">
+  <div class="tear"><svg viewBox="0 0 1200 30" preserveAspectRatio="none"><path d="M0 0H1200V20L1165 8 1130 26 1095 10 1060 26 1020 12 985 24 950 6 910 26 875 10 840 24 800 8 765 26 730 12 690 26 655 6 620 22 580 10 545 26 510 12 470 24 435 8 400 26 360 10 325 24 290 6 250 26 215 12 180 26 140 8 105 24 70 10 35 26 0 12Z" fill="#f5f5f3"/></svg></div>
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-num">03</div>
+      <span class="ch-tag">Hoofdstuk 3 · Terug- en vooruitkijken</span>
+      <h2>Terugblik<span class="script">en nu?</span></h2>
+      <p class="intro">Hoe vond ik het, zou ik hier later willen werken en wat neem ik mee?</p>
+    </div>
+
+    <h3 class="sub reveal" style="margin-top:0"><span class="q-no">vraag 1</span>Hoe heb ik het ervaren?</h3>
+    <div class="grid g2">
+      <div class="card c-ink reveal tilt-l">
+        <h3>Fijn &amp; leerzaam</h3>
+        <p>Ik heb VONROC ervaren als een fijne en leerzame plek. Ik heb er veel nieuwe dingen geleerd en kon goed aan mijn leerdoelen werken.</p>
+        <div class="meter" aria-label="Score 4 van 5"><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span><span>☆</span></div>
+      </div>
+      <div class="card s-jean reveal tilt-r">
+        <h4>Wel even wennen</h4>
+        <ul class="rules arrow">
+          <li><span><b>Begin:</b> deze stage was heel anders dan mijn vorige, dus ik moest wennen aan de nieuwe omgeving en manier van werken.</span></li>
+          <li><span><b>Daarna:</b> het ging steeds beter en ik heb er veel aan gehad.</span></li>
+          <li><span><b>Wat ik merkte:</b> ik kan me makkelijker aanpassen aan een nieuwe omgeving dan ik van tevoren dacht.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="facts" style="margin-top:26px">
+      <div class="fact reveal"><span class="big" data-count="2854">0</span>Teams-berichten met mijn begeleider en collega's</div>
+      <div class="fact reveal"><span class="big">22 okt</span>drukste dag in de Black Friday-week, 216 berichten</div>
+      <div class="fact reveal"><span class="big">🏎️</span>teamuitje: karten met de collega's</div>
+      <div class="fact reveal"><span class="big" data-count="13">0</span>talen waarin ik banners maakte</div>
+    </div>
+
+    <h3 class="sub reveal"><span class="q-no">vraag 2</span>Zou ik hier later willen werken?</h3>
+    <div class="card quiz c-paper reveal">
+      <div class="ask">Raad maar 🤔</div>
+      <div class="quiz-btns">
+        <button class="yes" data-g="ja">Ja</button>
+        <button class="no" data-g="nee">Nee</button>
+      </div>
+      <div class="quiz-res" id="quizRes" aria-live="polite"></div>
+      <div class="answer grid g3" id="answer" style="text-align:left">
+        <div class="card c-ink"><h3 style="font-size:52px;letter-spacing:-.05em">Nee</h3><p>Ik denk niet dat ik later bij dit bedrijf zou willen werken.</p></div>
+        <div class="card s-rasp">
+          <h4>Waarom niet?</h4>
+          <ul class="rules no">
+            <li>Na mijn opleiding wil ik iets anders doen dan verder in de grafische vormgeving.</li>
+            <li>Ik merkte dat ik het vele stilzitten en de hele dag achter een computer niet zo fijn vind.</li>
+            <li>Ik wil later meer afwisseling en niet de hele dag op dezelfde plek zitten.</li>
+          </ul>
+        </div>
+        <div class="card s-kiwi">
+          <h4>Wat het me wel heeft opgeleverd</h4>
+          <p>Ik weet nu dat het goed is om verschillende soorten werk uit te proberen. Zo kom je erachter wat je leuk vindt, maar ook wat minder bij je past. Dat helpt me om na te denken over wat ik later wil doen.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub reveal"><span class="q-no">vraag 3</span>Dit neem ik mee</h3>
+    <div class="grid g4">
+      <div class="card reveal tilt-l" style="background:#001e36;color:#fff"><h4 style="color:#31a8ff">Photoshop</h4><p>Productbeelden, schaduwen, retoucheren en werken in een huisstijl.</p></div>
+      <div class="card s-rasp reveal tilt-r"><h4>InDesign</h4><p>Opmaak, afmetingen en mijn poster.</p></div>
+      <div class="card s-jean reveal tilt-l"><h4>AI-sfeerbeelden</h4><p>Hoe ik AI kan gebruiken voor sfeerbeelden en hoe ik betere prompts schrijf.</p></div>
+      <div class="card s-tang reveal tilt-r"><h4>Vragen stellen</h4><p>Collega's vinden het helemaal niet erg als je iets vraagt. Dit wil ik blijven oefenen, zodat ik zelfstandiger en zekerder word.</p></div>
+    </div>
+
+    <h3 class="sub reveal"><span class="q-no">vraag 4</span>Mijn tip voor VONROC</h3>
+    <div class="card tip s-kiwi reveal" style="display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center">
+      <img src="img/bh501ac-in-de-doos.jpg" alt="" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:2px solid var(--ink);rotate:-6deg">
+      <div>
+        <h3 style="font-size:clamp(24px,3vw,34px)">Een huisstijl-spiekbriefje voor nieuwe stagiairs</h3>
+        <p>Ik denk dat het handig is als nieuwe stagiairs op de eerste dag een spiekbriefje krijgen met de kleuren, lettertypes, wat wel en niet mag en de vaste formaten (1600 × 1600, onder 1 MB). Dan hoef je niet alles via feedback te leren en kun je sneller zelf aan de slag.</p>
+      </div>
+    </div>
+
+    <h3 class="sub reveal"><span class="q-no">vraag 5</span>Volgend semester <span class="script">wil ik leren…</span></h3>
+    <div class="grid g3">
+      <div class="card s-rasp reveal tilt-l">
+        <h4>⭐ Zekerder over mijn werk</h4>
+        <p>Ik ben soms best perfectionistisch en twijfel daardoor veel over mijn eigen werk. Ik wil dat meer loslaten en erop vertrouwen dat mijn werk goed genoeg is.</p>
+      </div>
+      <div class="card s-tang reveal">
+        <h4>🔍 Meer details</h4>
+        <p>Ik wil leren hoe ik mijn ontwerpen meer details kan geven, zodat ze er net wat leuker en interessanter uitzien.</p>
+      </div>
+      <div class="card s-jean reveal tilt-r">
+        <h4>🚀 Mezelf uitdagen</h4>
+        <p>Nieuwe dingen proberen en niet steeds voor de makkelijkste oplossing kiezen. Zo hoop ik betere ontwerpen te maken en meer vertrouwen in mijn eigen werk te krijgen.</p>
+      </div>
+    </div>
+
+    <div class="card c-ink reveal" style="margin-top:80px;padding:44px;box-shadow:8px 8px 0 var(--rasp)">
+      <span class="label" style="background:var(--kiwi)">Tot slot</span>
+      <h3 style="font-size:clamp(34px,5vw,54px)">Wat ik meeneem <span class="script" style="color:var(--rasp);font-size:1.1em">bedankt VONROC!</span></h3>
+      <p style="margin-top:14px">Als ik terugkijk op mijn stage bij VONROC, heb ik niet alleen veel geleerd over grafische vormgeving, maar ook over mezelf. Ik weet nu beter wat ik belangrijk vind in een toekomstige baan en wat wel en niet bij mij past.</p>
+      <p>Ik heb ook gemerkt dat ik mezelf soms meer mag uitdagen en dat ik vaak meer kan dan ik vooraf denk. Deze ervaringen neem ik mee naar mijn volgende stage en de rest van mijn opleiding. Ik hoop mezelf steeds verder te ontwikkelen en beter te ontdekken wat ik later wil doen.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="mast">STAGE<span>!</span> Magazine</div>
+      <p>Reflectieverslag stage VONROC · Mediavormgeving · CIBAP · najaar 2026</p>
+    </div>
+    <a class="top" href="#top">↑ terug naar boven</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Afbeelding vergroot">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Sluiten">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Vorige">←</button>
+  <div class="lb-inner"><img id="lbImg" alt=""><div class="lb-cap" id="lbCap"></div></div>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Volgende">→</button>
+</div>
+
+<script>
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const dots=$('#dots');
+for(let i=0;i<100;i++){const s=document.createElement('span');if(i===57)s.style.background='var(--rasp)';s.style.transitionDelay=(i*7)+'ms';dots.appendChild(s)}
+
+function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count,t0=performance.now(),d=reduce?0:1300;
+  const step=t=>{const p=d?Math.min(1,(t-t0)/d):1;el.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString('nl-NL');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
+  $$('.fill',el).forEach(f=>f.style.width=f.dataset.w+'%');
+  $$('[data-count]',el).forEach(countUp);if(el.dataset.count)countUp(el);
+  if(el.contains(dots))dots.classList.add('in');
+  io.unobserve(el)}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+
+const links=$$('nav ul a'),secs=links.map(a=>$(a.getAttribute('href'))),prog=$('#progress');
+function onScroll(){const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<140)cur=i});links.forEach((a,i)=>a.classList.toggle('active',i===cur))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+$$('.sticker').forEach(st=>{let sx=0,sy=0,tx=0,ty=0,bx=0,by=0,drag=false;
+  st.addEventListener('pointerdown',e=>{drag=true;st.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;bx=tx;by=ty;st.style.zIndex=20});
+  st.addEventListener('pointermove',e=>{if(!drag)return;tx=bx+e.clientX-sx;ty=by+e.clientY-sy;st.style.transform=`translate3d(${tx}px,${ty}px,0)`});
+  const end=()=>{drag=false;st.style.zIndex=5};
+  st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end)});
+
+$$('.sw').forEach(b=>b.addEventListener('click',()=>{try{navigator.clipboard.writeText(b.dataset.hex)}catch(e){}b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200)}));
+
+const tl=$('#tl');let down=false,startX=0,startS=0;
+tl.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;startX=e.clientX;startS=tl.scrollLeft;tl.classList.add('drag')});
+addEventListener('pointermove',e=>{if(down)tl.scrollLeft=startS-(e.clientX-startX)});
+addEventListener('pointerup',()=>{down=false;tl.classList.remove('drag')});
+$('#tlPrev').onclick=()=>tl.scrollBy({left:-280,behavior:'smooth'});
+$('#tlNext').onclick=()=>tl.scrollBy({left:280,behavior:'smooth'});
+
+$$('.toggle button').forEach(b=>b.addEventListener('click',()=>{$$('.toggle button').forEach(x=>x.classList.toggle('on',x===b));$$('.mind').forEach(m=>m.classList.toggle('show',m.dataset.mind===b.dataset.m))}));
+
+$$('#filters button').forEach(b=>b.addEventListener('click',()=>{$$('#filters button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
+  $('#gallery').classList.toggle('filtered',f!=='all');
+  $$('.shot').forEach(s=>s.classList.toggle('hide',f!=='all'&&s.dataset.cat!==f))}));
+
+const shots=$$('.shot'),lb=$('#lb');let idx=0;
+const vis=()=>shots.filter(s=>!s.classList.contains('hide'));
+function show(i){const list=vis();idx=(i+list.length)%list.length;const s=list[idx],img=$('img',s);
+  $('#lbImg').src=img.src;$('#lbImg').alt=img.alt;const cap=$('#lbCap');cap.textContent='';
+  const t=document.createElement('div');t.textContent=s.dataset.cap;const sm=document.createElement('small');sm.textContent=s.dataset.sub;cap.append(t,sm)}
+shots.forEach(s=>s.addEventListener('click',()=>{show(vis().indexOf(s));lb.classList.add('open');$('#lbClose').focus()}));
+$('#lbClose').onclick=()=>lb.classList.remove('open');
+$('#lbPrev').onclick=()=>show(idx-1);$('#lbNext').onclick=()=>show(idx+1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+
+$$('.quiz-btns button').forEach(b=>b.addEventListener('click',()=>{
+  $('#quizRes').textContent=b.dataset.g==='nee'?'Goed geraden! Hieronder lees je waarom.':'Nope, het is nee. Hieronder lees je waarom.';
+  $('#answer').classList.add('show')}));
+</script>
+</body>
+</html>
