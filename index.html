@@ -194,13 +194,15 @@ nav ul a.active{background:var(--ink);color:var(--white)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .filters button{font-weight:600;font-size:15px;padding:6px 16px;border-radius:99px;border:2px solid var(--ink);background:var(--white);cursor:pointer}
 .filters button.on{background:var(--ink);color:var(--white)}
-.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start;grid-auto-flow:dense}
 .shot{position:relative;background:var(--white);border:2px solid var(--ink);border-radius:14px;padding:9px 9px 0;box-shadow:var(--shadow);cursor:zoom-in;transition:transform .25s;text-align:left}
 .shot:nth-child(odd){rotate:-1deg}.shot:nth-child(even){rotate:1deg}
 .shot:hover{transform:scale(1.03);rotate:0deg;z-index:2}
 .shot img{border-radius:8px;aspect-ratio:1;object-fit:cover;width:100%;background:#ece5da}
 .shot.wide{grid-column:span 2}
 .shot.wide img{aspect-ratio:2/1;object-position:center 40%}
+.shot.full{grid-column:1/-1}
+.shot.full img{aspect-ratio:auto;object-fit:contain}
 .shot .cap{font-weight:700;font-size:15px;padding:9px 4px 11px;line-height:1.2}
 .shot .cap small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
 .shot.hide{display:none}
@@ -208,7 +210,7 @@ nav ul a.active{background:var(--ink);color:var(--white)}
 .shot:nth-child(4n+2) .tape{background:rgba(255,180,82,.8);rotate:5deg}
 .shot:nth-child(4n+3) .tape{background:rgba(102,167,206,.75)}
 .shot:nth-child(4n+4) .tape{background:rgba(211,211,36,.75);rotate:3deg}
-.g-note{grid-column:span 2;align-self:stretch;background:var(--ink);color:var(--white);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;rotate:-.6deg}
+.g-note{grid-column:1/-1;align-self:stretch;background:var(--ink);color:var(--white);border-radius:14px;padding:22px 24px;display:flex;flex-direction:row;flex-wrap:wrap;gap:10px 40px;align-items:center;justify-content:space-between;rotate:-.6deg}
 .g-note b{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .g-note .script{font-size:38px;color:var(--kiwi);margin:4px 0 10px}
 .g-note ul{list-style:none;font-size:15px;line-height:1.75}
@@ -544,18 +546,33 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
       <button class="on" data-f="all">Alles</button>
       <button data-f="product">Productbeelden</button>
       <button data-f="ai">AI-sfeerbeelden</button>
+      <button data-f="banner">Banners</button>
     </div>
     <div class="gallery reveal" id="gallery">
+      <button class="shot full" data-cat="banner" data-cap="Banner · November give-away month" data-sub="Een webshopbanner voor de give-away actie in november. Producten op een podium met cadeaus, en de tekst in de huisstijl."><span class="tape"></span><img src="img/banner-giveaway.jpg" alt="Banner voor de November give-away month met producten en cadeaus op een podium" loading="lazy"><div class="cap">Banner · November give-away<small>Photoshop + Figma</small></div></button>
       <button class="shot wide" data-cat="ai" data-cap="AI-sfeerbeeld · bolderkar" data-sub="Gemaakt met Higgsfield en daarna afgemaakt in Photoshop. Ik heb zo lang gedaan over de handen, AI gaf de hele tijd twee rechterhanden."><span class="tape"></span><img src="img/ai-sfeerbeeld-1.jpg" alt="AI-sfeerbeeld van een bolderkar op een oprit" loading="lazy"><div class="cap">AI-sfeerbeeld · bolderkar<small>Higgsfield + Photoshop</small></div></button>
+      <button class="shot" data-cat="product" data-cap="Ratelsleutel · RW502DC" data-sub="Het hoofdbeeld van de ratelsleutel, met alle doppen eronder. Dit beeld staat nu echt online."><span class="tape"></span><img src="img/rw502-main.jpg" alt="Accu ratelsleutel met doppen" loading="lazy"><div class="cap">Ratelsleutel<small>RW502DC</small></div></button>
       <button class="shot" data-cat="product" data-cap="Afmetingen · CH521AC" data-sub="Maten in de kleur van de huisstijl. Feedback die ik kreeg: lijnen precies uitlijnen en de tekst centreren."><span class="tape"></span><img src="img/ch521ac-afmetingen.jpg" alt="Afmetingenbeeld van een elektrische kachel" loading="lazy"><div class="cap">Afmetingen<small>CH521AC</small></div></button>
+
       <button class="shot" data-cat="product" data-cap="Wat zit er in de doos · BH501AC" data-sub="Alle onderdelen netjes naast elkaar, zodat je meteen ziet wat je krijgt."><span class="tape"></span><img src="img/bh501ac-in-de-doos.jpg" alt="Wat zit er in de doos: kachel met afstandsbediening en schroeven" loading="lazy"><div class="cap">In de doos<small>BH501AC beige</small></div></button>
+      <button class="shot wide" data-cat="ai" data-cap="AI-sfeerbeeld · wandkachel in de badkamer" data-sub="Een sfeerbeeld van de wandkachel in een warme badkamer, zodat je ziet hoe het product in huis hangt."><span class="tape"></span><img src="img/ai-wandkachel-badkamer.jpg" alt="AI-sfeerbeeld van een wandkachel in een badkamer" loading="lazy"><div class="cap">AI-sfeerbeeld · badkamer<small>Higgsfield + Photoshop</small></div></button>
+      <button class="shot" data-cat="product" data-cap="Mini haakse slijper · in de doos" data-sub="Het product met de kabel en de doorslijpschijf, zodat je ziet wat er allemaal bij zit."><span class="tape"></span><img src="img/slijper-in-de-doos.jpg" alt="Mini haakse slijper met kabel en slijpschijf" loading="lazy"><div class="cap">In de doos<small>mini haakse slijper</small></div></button>
+
+      <button class="shot" data-cat="product" data-cap="Afmetingen · RW502DC" data-sub="Afmetingenbeeld van de ratelsleutel, met de maten in de huisstijl."><span class="tape"></span><img src="img/rw502-afmetingen.jpg" alt="Afmetingenbeeld van de ratelsleutel" loading="lazy"><div class="cap">Afmetingen<small>RW502DC</small></div></button>
       <button class="shot" data-cat="product" data-cap="Detail-USP · CH521AC" data-sub="Een close-up van het display, om één voordeel van het product te laten zien."><span class="tape"></span><img src="img/ch521ac-single-usp.jpg" alt="Close-up van het display van een kachel" loading="lazy"><div class="cap">Detail-USP<small>CH521AC</small></div></button>
+      <button class="shot wide" data-cat="ai" data-cap="AI-sfeerbeeld · onkruidborstel" data-sub="Een sfeerbeeld van de onkruidborstel op een terras. Hier heb ik veel gedaan aan de tegels en het onkruid tussen de voegen."><span class="tape"></span><img src="img/ai-onkruidborstel.jpg" alt="AI-sfeerbeeld van een man die met een onkruidborstel het terras schoonmaakt" loading="lazy"><div class="cap">AI-sfeerbeeld · onkruidborstel<small>Higgsfield + Photoshop</small></div></button>
+
+      <button class="shot wide" data-cat="ai" data-cap="AI-sfeerbeeld · ontvochtiger" data-sub="Een rustig sfeerbeeld van de ontvochtiger in een woonkamer."><span class="tape"></span><img src="img/ai-ontvochtiger.jpg" alt="AI-sfeerbeeld van een ontvochtiger in een woonkamer met een vrouw op de bank" loading="lazy"><div class="cap">AI-sfeerbeeld · ontvochtiger<small>Higgsfield + Photoshop</small></div></button>
       <button class="shot" data-cat="product" data-cap="Wat zit er in de doos · CH521AC" data-sub="Kachel met losse ophangbeugels, in de vaste VONROC-opmaak."><span class="tape"></span><img src="img/ch521ac-in-de-doos.jpg" alt="Kachel met ophangbeugels" loading="lazy"><div class="cap">In de doos<small>CH521AC zwart</small></div></button>
+      <button class="shot" data-cat="product" data-cap="Wat zit er in de doos · RW502DC" data-sub="De ratelsleutel met accu, doppen en kabel netjes op een rij."><span class="tape"></span><img src="img/rw502-in-de-doos.jpg" alt="Ratelsleutel met accu, doppen en kabel" loading="lazy"><div class="cap">In de doos<small>RW502DC</small></div></button>
+
       <button class="shot wide" data-cat="ai" data-cap="AI-sfeerbeeld · kofferbak" data-sub="Laat zien dat de bolderkar inklapbaar is en in je auto past. Wat ik leerde: 'realistic' in je prompt zetten en de persoon goed beschrijven."><span class="tape"></span><img src="img/ai-sfeerbeeld-2.jpg" alt="AI-sfeerbeeld: vrouw zet bolderkar in de kofferbak" loading="lazy"><div class="cap">AI-sfeerbeeld · kofferbak<small>Higgsfield + Photoshop</small></div></button>
       <button class="shot" data-cat="product" data-cap="USP-beeld · BH501AC" data-sub="Zwevend product met schaduw, met ruimte voor de USP-teksten."><span class="tape"></span><img src="img/bh501ac-usp.jpg" alt="Zwevende wandkachel" loading="lazy"><div class="cap">USP-beeld<small>BH501AC beige</small></div></button>
       <button class="shot" data-cat="product" data-cap="USP-beeld · CH521AC" data-sub="Product in de hoek, zodat er veel ruimte is voor tekst."><span class="tape"></span><img src="img/ch521ac-usp.jpg" alt="Kachel op wieltjes" loading="lazy"><div class="cap">USP-beeld<small>CH521AC zwart</small></div></button>
-      <div class="g-note"><b>Productbeelden</b><span class="script">voor de webshop</span><ul><li>→ 1600 × 1600 px</li><li>→ kleiner dan 1 MB</li><li>→ altijd met SKU</li></ul></div>
+
+      <div class="g-note"><div><b>Productbeelden</b><span class="script">voor de webshop</span></div><ul><li>→ 1600 × 1600 px</li><li>→ kleiner dan 1 MB</li><li>→ altijd met SKU</li></ul></div>
     </div>
+
 
     <h3 class="sub reveal">Mijn tools</h3>
     <div class="tools">
