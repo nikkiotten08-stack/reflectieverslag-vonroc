@@ -148,7 +148,7 @@ nav ul a.active{background:var(--ink);color:var(--white)}
 .dots span::before{content:"";position:absolute;left:24%;top:0;width:52%;aspect-ratio:1;border-radius:50%;background:currentColor}
 .dots span::after{content:"";position:absolute;left:6%;right:6%;bottom:0;height:63%;border-radius:50% 50% 3px 3px;background:currentColor}
 .dots.in span{opacity:1;transform:none}
-.dots.in span:hover{transform:translateY(-6px) scale(1.25)}
+.dots.in span:hover{transition:transform .12s ease-out!important;transition-delay:0s!important;transform:translateY(-6px) scale(1.25)}
 .dots .c1{color:var(--rasp)}.dots .c2{color:var(--tang)}.dots .c3{color:var(--jean)}.dots .c4{color:var(--kiwi)}
 .dots-legend{display:flex;justify-content:space-between;font-weight:600;font-size:13px;margin-top:10px;color:var(--muted)}
 .map{margin-top:16px;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper)}
@@ -191,6 +191,14 @@ nav ul a.active{background:var(--ink);color:var(--white)}
 .ai-end-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
 .ai-end blockquote{margin:40px 0;font-weight:800;font-size:clamp(26px,3.6vw,42px);line-height:1.1;letter-spacing:-.03em;padding-left:24px;border-left:8px solid var(--rasp);max-width:860px}
 .ai-end .last{max-width:760px;font-size:19px}
+
+.ai-intro.card{border-top:2px solid var(--ink);padding:32px;align-items:center}
+.op.card{padding:24px;box-shadow:6px 6px 0 var(--c)}
+.op.card::before{left:22px}
+.ai-end.card{padding:44px;box-shadow:8px 8px 0 var(--jean);margin-top:70px}
+.ai-end.card .ai-end-cols{margin-bottom:12px;gap:12px 36px}
+.ai-end-cols p{margin:0!important}
+.ai-end.card .last{max-width:none;font-size:inherit;margin-top:0}
 
 /* leercyclus */
 .cycle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:c}
@@ -396,6 +404,8 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
   .opinions::before{left:9px;right:auto;top:0;bottom:0;width:2px;height:auto}
   .opinions::after{display:none}
   .op::before{left:-34px;top:2px}
+  .op.card::before{left:-36px;top:24px}
+  .ai-end.card{padding:26px}
   .step{grid-template-columns:46px minmax(0,1fr);gap:16px}
   .step .n{width:46px;height:46px;font-size:17px}
   .steps::before{left:25px}
@@ -487,7 +497,7 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
       <div class="card s-jean reveal">
         <span class="label">Hoe groot is het bedrijf?</span>
         <h3>Zo'n 100 collega's</h3>
-        <p>Bij VONROC werken zo'n 100 mensen. Ga maar eens met je muis over het team heen.</p>
+        <p>Bij VONROC werken zo'n 100 mensen.</p>
         <div class="dots" id="dots" aria-label="100 poppetjes, één per medewerker"></div>
       </div>
 
@@ -713,16 +723,6 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
       </ul>
     </div>
 
-    <h3 class="sub reveal">Hoe ik leerde <span class="script">de leercyclus van Kolb</span></h3>
-    <p class="reveal" style="max-width:720px;margin-bottom:26px">Volgens de leercyclus van Kolb leer je door iets te doen, erop terug te kijken, te snappen wat er gebeurde en het daarna opnieuw te proberen. Bij mijn poster ging het precies zo:</p>
-    <div class="cycle reveal">
-      <div class="cyc" style="--c:var(--rasp)"><b>1 · Doen</b><h4>Poster maken</h4><p>Ik maakte een poster voor de stagemarkt, zoals ik dacht dat het goed was.</p></div>
-      <div class="cyc" style="--c:var(--tang)"><b>2 · Terugkijken</b><h4>Feedback krijgen</h4><p>Ik hoorde dat het nog niet de huisstijl van VONROC was. Ik heb toen goed gekeken wat er anders was dan bij hun andere ontwerpen.</p></div>
-      <div class="cyc" style="--c:var(--jean)"><b>3 · Snappen</b><h4>Waarom het zo moet</h4><p>Ik snapte dat een huisstijl niet alleen mooi moet zijn, maar vooral herkenbaar en overal hetzelfde.</p></div>
-      <div class="cyc" style="--c:var(--kiwi)"><b>4 · Opnieuw doen</b><h4>Verbeteren</h4><p>Ik paste de poster aan en kreeg: "je bent al een paar stappen verder". Bij mijn volgende opdrachten lette ik hier meteen op.</p></div>
-    </div>
-    <p class="cycle-back reveal">↻ En daarna begon het weer opnieuw, bij elke nieuwe opdracht.</p>
-
     <h3 class="sub reveal">Wat heb ik geleerd?</h3>
     <div class="grid g2">
       <div class="card reveal">
@@ -900,7 +900,7 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
       <h2>Vormgeving &amp; AI<span class="script" style="color:var(--rasp)">hoe ik dit heb gemaakt</span></h2>
     </div>
 
-    <div class="ai-intro reveal">
+    <div class="ai-intro card s-jean reveal">
       <div><span class="label" style="background:var(--jean)">Waarom AI?</span>
       <h3>Vormgegeven met AI</h3></div>
       <p>Ik heb ervoor gekozen om de vormgeving van dit reflectieverslag met AI te maken. Dit heb ik gedaan omdat ik AI best interessant vind en het leuk vind om hiermee te experimenteren. Tijdens mijn stage bij VONROC ben ik veel bezig geweest met AI, vooral met het maken van sfeerbeelden. Hierdoor werd ik steeds nieuwsgieriger naar wat je er allemaal mee kunt. Ik vroeg me af of het ook zou lukken om een compleet reflectieverslag vorm te geven met behulp van AI.</p>
@@ -915,19 +915,18 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
 
     <h3 class="sub reveal">Wat ik van AI vind</h3>
     <div class="opinions">
-      <div class="op reveal" style="--c:var(--tang)"><span class="when">Voor mijn stage</span><h4>Geen duidelijke mening</h4><p>Voordat ik bij VONROC stage liep, wist ik eigenlijk nog niet zo veel over AI en had ik er ook niet echt een duidelijke mening over. Ik vroeg me bijvoorbeeld af of het gebruik van AI niet ontzettend veel water en energie kost en of het niet slecht is voor het milieu. Aan de andere kant dacht ik ook: misschien moet ik er toch maar meer over leren, want steeds meer mensen en bedrijven gebruiken het.</p></div>
-      <div class="op reveal" style="--c:var(--kiwi)"><span class="when">Nu</span><h4>Nog niet helemaal uit</h4><p>Nu ben ik er nog steeds niet helemaal over uit wat ik van AI vind. Ik zie zeker dat het handig kan zijn als hulpmiddel en dat je er veel mee kunt bereiken. Vooral op creatief gebied zijn de mogelijkheden groot. Toch vind ik het ook belangrijk om kritisch te blijven kijken naar hoe we AI gebruiken en wat de gevolgen daarvan zijn.</p></div>
-      <div class="op reveal" style="--c:var(--rasp)"><span class="when">Mijn toekomst</span><h4>Aan het denken gezet</h4><p>Het heeft me ook aan het denken gezet over mijn eigen toekomst. Na CIBAP weet ik dat ik niet verder wil in de grafische vormgeving. Maar als ik dat wel had gewild, had ik het best spannend gevonden om te zien wat AI allemaal kan. Het kan tegenwoordig al heel veel, zonder dat je er zelf heel veel tijd in hoeft te steken. Ik vraag me dan ook af hoe dat in de toekomst gaat voor mensen die in de grafische sector werken.</p></div>
+      <div class="op card reveal" style="--c:var(--tang)"><span class="when">Voor mijn stage</span><h4>Geen duidelijke mening</h4><p>Voordat ik bij VONROC stage liep, wist ik eigenlijk nog niet zo veel over AI en had ik er ook niet echt een duidelijke mening over. Ik vroeg me bijvoorbeeld af of het gebruik van AI niet ontzettend veel water en energie kost en of het niet slecht is voor het milieu. Aan de andere kant dacht ik ook: misschien moet ik er toch maar meer over leren, want steeds meer mensen en bedrijven gebruiken het.</p></div>
+      <div class="op card reveal" style="--c:var(--kiwi)"><span class="when">Nu</span><h4>Nog niet helemaal uit</h4><p>Nu ben ik er nog steeds niet helemaal over uit wat ik van AI vind. Ik zie zeker dat het handig kan zijn als hulpmiddel en dat je er veel mee kunt bereiken. Vooral op creatief gebied zijn de mogelijkheden groot. Toch vind ik het ook belangrijk om kritisch te blijven kijken naar hoe we AI gebruiken en wat de gevolgen daarvan zijn.</p></div>
+      <div class="op card reveal" style="--c:var(--rasp)"><span class="when">Mijn toekomst</span><h4>Aan het denken gezet</h4><p>Het heeft me ook aan het denken gezet over mijn eigen toekomst. Na CIBAP weet ik dat ik niet verder wil in de grafische vormgeving. Maar als ik dat wel had gewild, had ik het best spannend gevonden om te zien wat AI allemaal kan. Het kan tegenwoordig al heel veel, zonder dat je er zelf heel veel tijd in hoeft te steken. Ik vraag me dan ook af hoe dat in de toekomst gaat voor mensen die in de grafische sector werken.</p></div>
     </div>
 
-    <div class="ai-end reveal">
+    <div class="ai-end card c-ink reveal">
       <span class="label" style="background:var(--kiwi)">Conclusie</span>
       <h3>Mijn ervaring met AI <span class="script">en mijn gevoel</span></h3>
       <div class="ai-end-cols">
         <p>Ik vond het erg leuk om op deze manier met AI te experimenteren. Het was interessant om te ontdekken hoeveel mogelijkheden er zijn en hoe je met verschillende ideeën uiteindelijk tot een ontwerp kunt komen. Toch weet ik niet of ik dit vaker op deze manier zou willen doen.</p>
         <p>Toen het reflectieverslag af was, merkte ik namelijk dat ik niet helemaal hetzelfde gevoel had als bij een opdracht die ik zelf heb vormgegeven. Normaal gesproken, als ik iets zelf heb gemaakt en het uiteindelijk helemaal goed en af is, voel ik me trots op mijn werk en op mezelf. Dat gevoel miste ik nu een beetje. Ook al heb ik zelf veel keuzes gemaakt, dingen aangepast en AI aangestuurd, toch voelt het niet helemaal alsof ik het zelf heb gemaakt.</p>
       </div>
-      <blockquote>"Toch voelt het niet helemaal alsof ik het zelf heb gemaakt."</blockquote>
       <p class="last">Ik denk dat dit voor mij ook een belangrijk verschil is tussen AI gebruiken als hulpmiddel en AI een groot deel van het werk laten doen. Ik vind het leuk om ermee te experimenteren en zie zeker de voordelen ervan, maar ik haal ook veel plezier uit het zelf creëren van iets. Voor mij hoeft AI dus niet alles over te nemen. Ik wil het best blijven gebruiken, maar vooral op momenten waarop het mijn eigen ideeën en creativiteit ondersteunt.</p>
     </div>
   </div>
