@@ -144,12 +144,12 @@ nav ul a.active{background:var(--ink);color:var(--white)}
 .prod svg{width:30px;height:30px;margin:0 auto 6px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
 
 .dots{display:grid;grid-template-columns:repeat(20,1fr);gap:6px 4px;margin-top:18px}
-.dots span{position:relative;aspect-ratio:3/5;color:var(--ink);opacity:0;transform:translateY(14px);transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .3s;cursor:default}
+.dots span{position:relative;aspect-ratio:3/5;color:var(--ink);opacity:0;transform:translateY(14px);transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .3s,color .15s;cursor:default}
 .dots span::before{content:"";position:absolute;left:24%;top:0;width:52%;aspect-ratio:1;border-radius:50%;background:currentColor}
 .dots span::after{content:"";position:absolute;left:6%;right:6%;bottom:0;height:63%;border-radius:50% 50% 3px 3px;background:currentColor}
 .dots.in span{opacity:1;transform:none}
 .dots.in span:hover{transition:transform .12s ease-out!important;transition-delay:0s!important;transform:translateY(-6px) scale(1.25)}
-.dots .c1{color:var(--rasp)}.dots .c2{color:var(--tang)}.dots .c3{color:var(--jean)}.dots .c4{color:var(--kiwi)}
+.dots .c1.on,.dots .c1:hover{color:var(--rasp)}.dots .c2.on,.dots .c2:hover{color:var(--tang)}.dots .c3.on,.dots .c3:hover{color:var(--jean)}.dots .c4.on,.dots .c4:hover{color:var(--kiwi)}
 .dots-legend{display:flex;justify-content:space-between;font-weight:600;font-size:13px;margin-top:10px;color:var(--muted)}
 .map{margin-top:16px;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper)}
 
@@ -197,7 +197,10 @@ nav ul a.active{background:var(--ink);color:var(--white)}
 .op.card::before{left:22px}
 .ai-end.card{padding:44px;box-shadow:8px 8px 0 var(--jean);margin-top:70px}
 .ai-end.card .ai-end-cols{margin-bottom:12px;gap:12px 36px}
-.ai-end-cols p{margin:0!important}
+.ai-end-list{display:grid;gap:26px;max-width:820px}
+.ae{border-left:5px solid var(--c);padding-left:20px}
+.ae b{display:block;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+.ae p{font-size:17.5px;line-height:1.7;margin:0!important}
 .ai-end.card .last{max-width:none;font-size:inherit;margin-top:0}
 
 /* leercyclus */
@@ -542,7 +545,7 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
       </div>
       <div class="card s-rasp reveal tilt-r">
         <h4>⏱️ Soms moet het snel</h4>
-        <p>In de Black Friday-week was het heel druk. Op 22 oktober waren er 216 berichten in Teams. Toen merkte ik hoe belangrijk het is om goed te overleggen en snel te schakelen.</p>
+        <p>In de Black Friday-week was het heel druk. Op 22 oktober stuurden mijn begeleider en ik elkaar 216 berichten in Teams. Toen merkte ik hoe belangrijk het is om goed te overleggen en snel te schakelen.</p>
       </div>
     </div>
 
@@ -602,7 +605,7 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
         <div class="tl-item"><div class="tl-date">November</div><h4>Live op de site</h4><p>Afmetingen van tafelzagen en beelden voor een ratelsleutel. Die staan nu echt online.</p><span class="sku">TS501–505AC</span><span class="sku">RW502DC</span></div>
         <div class="tl-item"><div class="tl-date">10 november</div><h4>Tussenbeoordeling</h4><p>Met mijn begeleider gekeken wat goed ging en waar ik nog aan kon werken.</p></div>
         <div class="tl-item"><div class="tl-date">November</div><h4>Bolderkarren</h4><p>AI-sfeerbeelden van bolderkarren, bijvoorbeeld in de kofferbak. Die zijn goedgekeurd.</p><span class="sku">HC501–503XX</span></div>
-        <div class="tl-item"><div class="tl-date">Eind november</div><h4>Eigen extra opdracht</h4><p>Zelf een marktonderzoek en fotobriefing gemaakt voor een nieuwe stofzuiger. Dat had ik in het begin niet gedurfd.</p><span class="sku">VC509AC</span></div>
+        <div class="tl-item"><div class="tl-date">Eind november</div><h4>Eigen extra opdracht</h4><p>Zelf een marktonderzoek en fotobriefing gemaakt voor een nieuwe stofzuiger. Dit heb ik zelf opgepakt.</p><span class="sku">VC509AC</span></div>
       </div>
     </div>
 
@@ -677,18 +680,18 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
           <p style="margin-top:14px">In het begin vond ik het spannend om naar collega's toe te stappen. Ik was bang dat ik vragen stelde die ik ook zelf had kunnen uitzoeken, of dat ik mensen lastigviel.</p>
         </div>
         <div class="mind" data-mind="eind">
-          <p class="thought">"Vragen stellen is gewoon normaal, je leert er juist van."</p>
+          <p class="thought">"Vragen stellen vind ik nog steeds lastig, maar het gaat steeds beter."</p>
           <p style="margin-top:14px">Uiteindelijk merkte ik dat collega's het juist normaal en fijn vinden als je iets vraagt wat niet duidelijk is. Daardoor durfde ik steeds makkelijker contact te zoeken en werd ik zelfstandiger.</p>
         </div>
       </div>
     </div>
 
-    <h3 class="sub reveal">Wat collega's zeiden</h3>
+    <h3 class="sub reveal">Wat mijn begeleider zei</h3>
     <div class="bubbles">
       <div class="bub reveal">"Good job, netjes opgepakt"<small>→ na een opdracht</small></div>
       <div class="bub reveal">"Ziet er rete strak uit"<small>→ over mijn ontwerp</small></div>
       <div class="bub reveal">"Bewerken gaat je goed af"<small>→ over mijn Photoshop-werk</small></div>
-      <div class="bub reveal">"Je communiceert goed, hoor ik ook van collega's"<small>→ van mijn begeleider</small></div>
+      <div class="bub reveal">"Je communiceert goed, hoor ik ook van collega's"<small>→ over hoe ik communiceer</small></div>
       <div class="bub reveal">"Je bent al een paar stappen verder"<small>→ over mijn poster</small></div>
       <div class="bub reveal">"Heb vertrouwen in je kunnen"<small>→ de beste tip die ik kreeg</small></div>
     </div>
@@ -748,8 +751,7 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
         </div>
         <div class="card s-kiwi reveal tilt-r">
           <h4>🌱 Fouten maken mag</h4>
-          <p>Fouten maken, vragen stellen en nieuwe dingen proberen helpt juist om te groeien. Door uit mijn comfortzone te stappen ben ik beter geworden in Photoshop en zekerder in het contact met anderen.</p>
-          <p>Dat past bij het idee van de comfortzone: je leert het meest net buiten je comfortzone, in de leerzone. Vragen stellen voelde eerst spannend, maar juist daar leerde ik het meest van.</p>
+          <p>Het is niet erg als iets niet meteen goed is. Van feedback heb ik juist het meest geleerd. Door gewoon dingen te proberen ben ik veel beter geworden in Photoshop.</p>
         </div>
       </div>
     </div>
@@ -779,14 +781,14 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
         <h4>Wel even wennen</h4>
         <ul class="rules arrow">
           <li><span><b>Begin:</b> deze stage was heel anders dan mijn vorige, dus ik moest wennen aan de nieuwe omgeving en manier van werken.</span></li>
-          <li><span><b>Daarna:</b> het ging steeds beter en ik heb er veel aan gehad.</span></li>
+          <li><span><b>Daarna:</b> ik begon te wennen aan de mensen. Daardoor durfde ik meer en stelde ik makkelijker vragen. Het ging steeds beter en ik heb er veel aan gehad.</span></li>
           <li><span><b>Wat ik merkte:</b> ik kan me makkelijker aanpassen aan een nieuwe omgeving dan ik van tevoren dacht.</span></li>
         </ul>
       </div>
     </div>
 
     <div class="facts" style="margin-top:26px">
-      <div class="fact reveal"><span class="big" data-count="2854">0</span>Teams-berichten met mijn begeleider en collega's</div>
+      <div class="fact reveal"><span class="big" data-count="2854">0</span>Teams-berichten met mijn begeleider. Hij werkte een groot deel van mijn stage thuis</div>
       <div class="fact reveal"><span class="big">22 okt</span>drukste dag in de Black Friday-week, 216 berichten</div>
       <div class="fact reveal"><span class="big">🏎️</span>teamuitje: karten met de collega's</div>
       <div class="fact reveal"><span class="big" data-count="13">0</span>talen waarin ik banners maakte</div>
@@ -821,7 +823,7 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
       <div class="card s-kiwi reveal tilt-l">
         <span class="label">Positief</span>
         <h4>👍 Wat ik goed deed</h4>
-        <p>Ik pakte opdrachten snel op, werd steeds zelfstandiger en durfde aan het eind zelf een extra opdracht te doen: een marktonderzoek en fotobriefing voor een nieuwe stofzuiger. Dat had ik in het begin niet gedurfd.</p>
+        <p>Ik pakte opdrachten snel op en werd steeds zelfstandiger. Vragen stellen ging ook steeds beter: ik stapte makkelijker op mensen af als ik iets wilde weten. Aan het eind heb ik zelf een extra opdracht opgepakt: een marktonderzoek en fotobriefing voor een nieuwe stofzuiger.</p>
       </div>
       <div class="card s-rasp reveal tilt-r">
         <span class="label">Kritisch</span>
@@ -832,15 +834,14 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
 
     <h3 class="sub reveal">Wat betekent dit voor later?</h3>
     <div class="card c-ink reveal" style="box-shadow:8px 8px 0 var(--jean)">
-      <h3>Mijn loopbaan</h3>
-      <p>Deze stage heeft me geholpen om te kiezen. Ik weet nu dat ik later geen werk wil waarbij ik de hele dag achter een computer zit. Dat vind ik ook een belangrijke les, want nu kan ik daar beter op letten bij mijn volgende stage en bij wat ik na CIBAP ga doen.</p>
-      <p>Veel van wat ik geleerd heb, kan ik ook buiten de vormgeving gebruiken: vragen durven stellen, iets doen met feedback, zelfstandig werken en me aanpassen aan een nieuwe plek. Dat heb je bij elk werk nodig.</p>
+      <h3>Wat wil ik later?</h3>
+      <p>Deze stage heeft me geholpen om te kiezen. Ik weet nu dat ik later geen werk wil waarbij ik de hele dag achter een computer stilzit. Ik wil ook werk dat afwisselender is, want dat helpt mij veel beter met mijn concentratie. Dat vind ik ook een belangrijke les, want nu kan ik daar beter op letten bij mijn volgende stage en bij wat ik na CIBAP ga doen.</p>
+      <p>Veel van wat ik geleerd heb, kan ik ook buiten de vormgeving gebruiken: vragen durven stellen, iets doen met feedback, zelfstandig werken en me aanpassen aan een nieuwe plek. Daardoor voel ik me minder onzeker en durf ik meer nieuwe dingen te doen.</p>
     </div>
 
     <h3 class="sub reveal">Dit neem ik mee</h3>
-    <div class="grid g4">
-      <div class="card reveal tilt-l" style="background:#001e36;color:#fff"><h4 style="color:#31a8ff">Photoshop</h4><p>Productbeelden, schaduwen, retoucheren en werken in een huisstijl.</p></div>
-      <div class="card s-rasp reveal tilt-r"><h4>InDesign</h4><p>Opmaak, afmetingen en mijn poster.</p></div>
+    <div class="grid g3">
+      <div class="card reveal tilt-l" style="background:#001e36;color:#fff"><h4 style="color:#31a8ff">Photoshop</h4><p>Ik heb geleerd om productafbeeldingen van begin tot eind te bewerken. In het begin wist ik nog bijna niks van Photoshop, maar door deze stage is mijn kennis ervan veel groter geworden.</p></div>
       <div class="card s-jean reveal tilt-l"><h4>AI-sfeerbeelden</h4><p>Hoe ik AI kan gebruiken voor sfeerbeelden en hoe ik betere prompts schrijf.</p></div>
       <div class="card s-tang reveal tilt-r"><h4>Vragen stellen</h4><p>Collega's vinden het helemaal niet erg als je iets vraagt. Dit wil ik blijven oefenen, zodat ik zelfstandiger en zekerder word.</p></div>
     </div>
@@ -923,11 +924,11 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
     <div class="ai-end card c-ink reveal">
       <span class="label" style="background:var(--kiwi)">Conclusie</span>
       <h3>Mijn ervaring met AI <span class="script">en mijn gevoel</span></h3>
-      <div class="ai-end-cols">
-        <p>Ik vond het erg leuk om op deze manier met AI te experimenteren. Het was interessant om te ontdekken hoeveel mogelijkheden er zijn en hoe je met verschillende ideeën uiteindelijk tot een ontwerp kunt komen. Toch weet ik niet of ik dit vaker op deze manier zou willen doen.</p>
-        <p>Toen het reflectieverslag af was, merkte ik namelijk dat ik niet helemaal hetzelfde gevoel had als bij een opdracht die ik zelf heb vormgegeven. Normaal gesproken, als ik iets zelf heb gemaakt en het uiteindelijk helemaal goed en af is, voel ik me trots op mijn werk en op mezelf. Dat gevoel miste ik nu een beetje. Ook al heb ik zelf veel keuzes gemaakt, dingen aangepast en AI aangestuurd, toch voelt het niet helemaal alsof ik het zelf heb gemaakt.</p>
+      <div class="ai-end-list">
+        <div class="ae" style="--c:var(--tang)"><b>Leuk om te proberen</b><p>Ik vond het erg leuk om op deze manier met AI te experimenteren. Het was interessant om te ontdekken hoeveel mogelijkheden er zijn en hoe je met verschillende ideeën uiteindelijk tot een ontwerp kunt komen. Toch weet ik niet of ik dit vaker op deze manier zou willen doen.</p></div>
+        <div class="ae" style="--c:var(--rasp)"><b>Maar het gevoel miste</b><p>Toen het reflectieverslag af was, merkte ik namelijk dat ik niet helemaal hetzelfde gevoel had als bij een opdracht die ik zelf heb vormgegeven. Normaal gesproken, als ik iets zelf heb gemaakt en het uiteindelijk helemaal goed en af is, voel ik me trots op mijn werk en op mezelf. Dat gevoel miste ik nu een beetje. Ook al heb ik zelf veel keuzes gemaakt, dingen aangepast en AI aangestuurd, toch voelt het niet helemaal alsof ik het zelf heb gemaakt.</p></div>
+        <div class="ae" style="--c:var(--kiwi)"><b>Wat ik ervan meeneem</b><p>Ik denk dat dit voor mij ook een belangrijk verschil is tussen AI gebruiken als hulpmiddel en AI een groot deel van het werk laten doen. Ik vind het leuk om ermee te experimenteren en zie zeker de voordelen ervan, maar ik haal ook veel plezier uit het zelf creëren van iets. Voor mij hoeft AI dus niet alles over te nemen. Ik wil het best blijven gebruiken, maar vooral op momenten waarop het mijn eigen ideeën en creativiteit ondersteunt.</p></div>
       </div>
-      <p class="last">Ik denk dat dit voor mij ook een belangrijk verschil is tussen AI gebruiken als hulpmiddel en AI een groot deel van het werk laten doen. Ik vind het leuk om ermee te experimenteren en zie zeker de voordelen ervan, maar ik haal ook veel plezier uit het zelf creëren van iets. Voor mij hoeft AI dus niet alles over te nemen. Ik wil het best blijven gebruiken, maar vooral op momenten waarop het mijn eigen ideeën en creativiteit ondersteunt.</p>
     </div>
   </div>
 </section>
@@ -957,7 +958,7 @@ const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelect
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const dots=$('#dots');
-for(let i=0;i<100;i++){const s=document.createElement('span'),r=(i*37+11)%17;if(r<5)s.className='c'+(r%4+1);s.style.transitionDelay=((i%20)*30+Math.floor(i/20)*60)+'ms';dots.appendChild(s)}
+for(let i=0;i<100;i++){const s=document.createElement('span');s.className='c'+((i*7+Math.floor(i/20))%4+1);s.addEventListener('pointerenter',()=>s.classList.add('on'));s.style.transitionDelay=((i%20)*30+Math.floor(i/20)*60)+'ms';dots.appendChild(s)}
 
 function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count,t0=performance.now(),d=reduce?0:1300;
   const step=t=>{const p=d?Math.min(1,(t-t0)/d):1;el.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString('nl-NL');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
