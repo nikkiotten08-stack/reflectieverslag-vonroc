@@ -140,7 +140,11 @@ nav ul a.active{background:var(--ink);color:var(--white)}
 
 .prod{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
 .prod div{background:var(--white);border:1.5px solid var(--ink);border-radius:14px;padding:12px 6px;text-align:center;font-weight:600;font-size:14px;line-height:1.2;transition:transform .2s,background .2s}
-.prod div:hover{transform:translateY(-3px);background:var(--tang)}
+.prod div:hover{transform:translateY(-3px)}
+.prod div:nth-child(1):hover{background:#EBE5D9}
+.prod div:nth-child(2):hover{background:#E0F2CB}
+.prod div:nth-child(3):hover{background:#CEF3F5}
+.prod div:nth-child(4):hover{background:#F6F4F0}
 .prod svg{width:30px;height:30px;margin:0 auto 6px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
 
 .dots{display:grid;grid-template-columns:repeat(20,1fr);gap:6px 4px;margin-top:18px}
@@ -149,7 +153,7 @@ nav ul a.active{background:var(--ink);color:var(--white)}
 .dots span::after{content:"";position:absolute;left:6%;right:6%;bottom:0;height:63%;border-radius:50% 50% 3px 3px;background:currentColor}
 .dots.in span{opacity:1;transform:none}
 .dots.in span:hover{transition:transform .12s ease-out!important;transition-delay:0s!important;transform:translateY(-6px) scale(1.25)}
-.dots .c1.on,.dots .c1:hover{color:var(--rasp)}.dots .c2.on,.dots .c2:hover{color:var(--tang)}.dots .c3.on,.dots .c3:hover{color:var(--jean)}.dots .c4.on,.dots .c4:hover{color:var(--kiwi)}
+.dots .c1:hover{color:var(--rasp)}.dots .c2:hover{color:var(--tang)}.dots .c3:hover{color:var(--jean)}.dots .c4:hover{color:var(--kiwi)}
 .dots-legend{display:flex;justify-content:space-between;font-weight:600;font-size:13px;margin-top:10px;color:var(--muted)}
 .map{margin-top:16px;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper)}
 
@@ -541,11 +545,11 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
       </div>
       <div class="card s-jean reveal tilt-l">
         <h4>🌍 Ze denken internationaal</h4>
-        <p>Een banner maak je niet één keer, maar in 13 talen. Een actie zoals Black Friday loopt in alle landen tegelijk. Daardoor moet alles goed geregeld zijn, anders klopt het in een van de landen niet.</p>
+        <p>Een banner maak je niet één keer, maar in 13 talen. Een actie zoals Black Friday loopt in alle landen tegelijk. Als je een banner met tekst maakt, moet je dus rekening houden met al die talen. In sommige talen is de tekst een stuk langer, dus daar moet ruimte voor zijn.</p>
       </div>
       <div class="card s-rasp reveal tilt-r">
         <h4>⏱️ Soms moet het snel</h4>
-        <p>In de Black Friday-week was het heel druk. Op 22 oktober stuurden mijn begeleider en ik elkaar 216 berichten in Teams. Toen merkte ik hoe belangrijk het is om goed te overleggen en snel te schakelen.</p>
+        <p>In de Black Friday-week was het heel druk. Op 22 oktober stuurden mijn begeleider en ik elkaar 216 berichten in Teams. Ook kwamen er vaak kleine dingen tussendoor. Toen merkte ik hoe belangrijk het is om goed te overleggen en snel te kunnen switchen.</p>
       </div>
     </div>
 
@@ -605,7 +609,7 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
         <div class="tl-item"><div class="tl-date">November</div><h4>Live op de site</h4><p>Afmetingen van tafelzagen en beelden voor een ratelsleutel. Die staan nu echt online.</p><span class="sku">TS501–505AC</span><span class="sku">RW502DC</span></div>
         <div class="tl-item"><div class="tl-date">10 november</div><h4>Tussenbeoordeling</h4><p>Met mijn begeleider gekeken wat goed ging en waar ik nog aan kon werken.</p></div>
         <div class="tl-item"><div class="tl-date">November</div><h4>Bolderkarren</h4><p>AI-sfeerbeelden van bolderkarren, bijvoorbeeld in de kofferbak. Die zijn goedgekeurd.</p><span class="sku">HC501–503XX</span></div>
-        <div class="tl-item"><div class="tl-date">Eind november</div><h4>Eigen extra opdracht</h4><p>Zelf een marktonderzoek en fotobriefing gemaakt voor een nieuwe stofzuiger. Dit heb ik zelf opgepakt.</p><span class="sku">VC509AC</span></div>
+        <div class="tl-item"><div class="tl-date">Eind november</div><h4>Stofzuiger in nieuwe stijl</h4><p>Een marktonderzoek en fotobriefing om een stofzuiger in de nieuwe stijl te zetten. Deze presenteer ik binnenkort op school.</p><span class="sku">VC509AC</span></div>
       </div>
     </div>
 
@@ -617,28 +621,27 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
       <button data-f="banner">Banners</button>
     </div>
     <div class="gallery reveal" id="gallery">
-      <button class="shot wide banner" data-cat="banner" data-cap="Banner · November give-away month" data-sub="Een webshopbanner voor de give-away actie in november. Producten op een podium met cadeaus, en de tekst in de huisstijl."><span class="tape"></span><img src="img/banner-giveaway.jpg" alt="Banner voor de November give-away month met producten en cadeaus op een podium" loading="lazy"><div class="cap">Banner · November give-away<small>Photoshop + Figma</small></div></button>
-      <button class="shot wide" data-cat="ai" data-cap="AI-sfeerbeeld · bolderkar" data-sub="Gemaakt met Higgsfield en daarna afgemaakt in Photoshop. Ik heb zo lang gedaan over de handen, AI gaf de hele tijd twee rechterhanden."><span class="tape"></span><img src="img/ai-sfeerbeeld-1.jpg" alt="AI-sfeerbeeld van een bolderkar op een oprit" loading="lazy"><div class="cap">AI-sfeerbeeld · bolderkar<small>Higgsfield + Photoshop</small></div></button>
-      <button class="shot" data-cat="product" data-cap="Ratelsleutel · RW502DC" data-sub="Het hoofdbeeld van de ratelsleutel, met alle doppen eronder. Dit beeld staat nu echt online."><span class="tape"></span><img src="img/rw502-main.jpg" alt="Accu ratelsleutel met doppen" loading="lazy"><div class="cap">Ratelsleutel<small>RW502DC</small></div></button>
-      <button class="shot" data-cat="product" data-cap="Afmetingen · CH521AC" data-sub="Maten in de kleur van de huisstijl. Feedback die ik kreeg: lijnen precies uitlijnen en de tekst centreren."><span class="tape"></span><img src="img/ch521ac-afmetingen.jpg" alt="Afmetingenbeeld van een elektrische kachel" loading="lazy"><div class="cap">Afmetingen<small>CH521AC</small></div></button>
+      <button class="shot wide banner" data-cat="banner" data-cap="Banner · November give-away month" data-sub="Een webshopbanner voor de give-away actie in november. Producten op een podium met cadeaus, en de tekst in de huisstijl."><span class="tape"></span><img src="img/banner-giveaway.jpg" alt="Banner voor de November give-away month met producten en cadeaus op een podium"><div class="cap">Banner · November give-away<small>Photoshop + Figma</small></div></button>
+      <button class="shot wide" data-cat="ai" data-cap="AI-sfeerbeeld · bolderkar" data-sub="Gemaakt met Higgsfield en daarna afgemaakt in Photoshop. Ik heb zo lang gedaan over de handen, AI gaf de hele tijd twee rechterhanden."><span class="tape"></span><img src="img/ai-sfeerbeeld-1.jpg" alt="AI-sfeerbeeld van een bolderkar op een oprit"><div class="cap">AI-sfeerbeeld · bolderkar<small>Higgsfield + Photoshop</small></div></button>
+      <button class="shot" data-cat="product" data-cap="Ratelsleutel · RW502DC" data-sub="Het hoofdbeeld van de ratelsleutel, met alle doppen eronder. Dit beeld staat nu echt online."><span class="tape"></span><img src="img/rw502-main.jpg" alt="Accu ratelsleutel met doppen"><div class="cap">Ratelsleutel<small>RW502DC</small></div></button>
+      <button class="shot" data-cat="product" data-cap="Afmetingen · CH521AC" data-sub="Maten in de kleur van de huisstijl. Feedback die ik kreeg: lijnen precies uitlijnen en de tekst centreren."><span class="tape"></span><img src="img/ch521ac-afmetingen.jpg" alt="Afmetingenbeeld van een elektrische kachel"><div class="cap">Afmetingen<small>CH521AC</small></div></button>
 
-      <button class="shot" data-cat="product" data-cap="Wat zit er in de doos · BH501AC" data-sub="Alle onderdelen netjes naast elkaar, zodat je meteen ziet wat je krijgt."><span class="tape"></span><img src="img/bh501ac-in-de-doos.jpg" alt="Wat zit er in de doos: kachel met afstandsbediening en schroeven" loading="lazy"><div class="cap">In de doos<small>BH501AC beige</small></div></button>
-      <button class="shot wide" data-cat="ai" data-cap="AI-sfeerbeeld · wandkachel in de badkamer" data-sub="Een sfeerbeeld van de wandkachel in een warme badkamer, zodat je ziet hoe het product in huis hangt."><span class="tape"></span><img src="img/ai-wandkachel-badkamer.jpg" alt="AI-sfeerbeeld van een wandkachel in een badkamer" loading="lazy"><div class="cap">AI-sfeerbeeld · badkamer<small>Higgsfield + Photoshop</small></div></button>
-      <button class="shot" data-cat="product" data-cap="Mini haakse slijper · in de doos" data-sub="Het product met de kabel en de doorslijpschijf, zodat je ziet wat er allemaal bij zit."><span class="tape"></span><img src="img/slijper-in-de-doos.jpg" alt="Mini haakse slijper met kabel en slijpschijf" loading="lazy"><div class="cap">In de doos<small>mini haakse slijper</small></div></button>
+      <button class="shot" data-cat="product" data-cap="Wat zit er in de doos · BH501AC" data-sub="Alle onderdelen netjes naast elkaar, zodat je meteen ziet wat je krijgt."><span class="tape"></span><img src="img/bh501ac-in-de-doos.jpg" alt="Wat zit er in de doos: kachel met afstandsbediening en schroeven"><div class="cap">In de doos<small>BH501AC beige</small></div></button>
+      <button class="shot wide" data-cat="ai" data-cap="AI-sfeerbeeld · wandkachel in de badkamer" data-sub="Een sfeerbeeld van de wandkachel in een warme badkamer, zodat je ziet hoe het product in huis hangt."><span class="tape"></span><img src="img/ai-wandkachel-badkamer.jpg" alt="AI-sfeerbeeld van een wandkachel in een badkamer"><div class="cap">AI-sfeerbeeld · badkamer<small>Higgsfield + Photoshop</small></div></button>
+      <button class="shot" data-cat="product" data-cap="Mini haakse slijper · in de doos" data-sub="Het product met de kabel en de doorslijpschijf, zodat je ziet wat er allemaal bij zit."><span class="tape"></span><img src="img/slijper-in-de-doos.jpg" alt="Mini haakse slijper met kabel en slijpschijf"><div class="cap">In de doos<small>mini haakse slijper</small></div></button>
 
-      <button class="shot" data-cat="product" data-cap="Afmetingen · RW502DC" data-sub="Afmetingenbeeld van de ratelsleutel, met de maten in de huisstijl."><span class="tape"></span><img src="img/rw502-afmetingen.jpg" alt="Afmetingenbeeld van de ratelsleutel" loading="lazy"><div class="cap">Afmetingen<small>RW502DC</small></div></button>
-      <button class="shot" data-cat="product" data-cap="Detail-USP · CH521AC" data-sub="Een close-up van het display, om één voordeel van het product te laten zien."><span class="tape"></span><img src="img/ch521ac-single-usp.jpg" alt="Close-up van het display van een kachel" loading="lazy"><div class="cap">Detail-USP<small>CH521AC</small></div></button>
-      <button class="shot wide" data-cat="ai" data-cap="AI-sfeerbeeld · onkruidborstel" data-sub="Een sfeerbeeld van de onkruidborstel op een terras. Hier heb ik veel gedaan aan de tegels en het onkruid tussen de voegen."><span class="tape"></span><img src="img/ai-onkruidborstel.jpg" alt="AI-sfeerbeeld van een man die met een onkruidborstel het terras schoonmaakt" loading="lazy"><div class="cap">AI-sfeerbeeld · onkruidborstel<small>Higgsfield + Photoshop</small></div></button>
+      <button class="shot" data-cat="product" data-cap="Afmetingen · RW502DC" data-sub="Afmetingenbeeld van de ratelsleutel, met de maten in de huisstijl."><span class="tape"></span><img src="img/rw502-afmetingen.jpg" alt="Afmetingenbeeld van de ratelsleutel"><div class="cap">Afmetingen<small>RW502DC</small></div></button>
+      <button class="shot" data-cat="product" data-cap="Detail-USP · CH521AC" data-sub="Een close-up van het display, om één voordeel van het product te laten zien."><span class="tape"></span><img src="img/ch521ac-single-usp.jpg" alt="Close-up van het display van een kachel"><div class="cap">Detail-USP<small>CH521AC</small></div></button>
+      <button class="shot wide" data-cat="ai" data-cap="AI-sfeerbeeld · onkruidborstel" data-sub="Een sfeerbeeld van de onkruidborstel op een terras. Hier heb ik veel gedaan aan de tegels en het onkruid tussen de voegen."><span class="tape"></span><img src="img/ai-onkruidborstel.jpg" alt="AI-sfeerbeeld van een man die met een onkruidborstel het terras schoonmaakt"><div class="cap">AI-sfeerbeeld · onkruidborstel<small>Higgsfield + Photoshop</small></div></button>
 
-      <button class="shot" data-cat="ai" data-cap="AI-sfeerbeeld · ontvochtiger" data-sub="Een rustig sfeerbeeld van de ontvochtiger in een woonkamer."><span class="tape"></span><img src="img/ai-ontvochtiger.jpg" alt="AI-sfeerbeeld van een ontvochtiger in een woonkamer met een vrouw op de bank" loading="lazy"><div class="cap">AI-sfeerbeeld · ontvochtiger<small>Higgsfield + Photoshop</small></div></button>
-      <button class="shot" data-cat="product" data-cap="Wat zit er in de doos · CH521AC" data-sub="Kachel met losse ophangbeugels, in de vaste VONROC-opmaak."><span class="tape"></span><img src="img/ch521ac-in-de-doos.jpg" alt="Kachel met ophangbeugels" loading="lazy"><div class="cap">In de doos<small>CH521AC zwart</small></div></button>
-      <button class="shot" data-cat="product" data-cap="Wat zit er in de doos · RW502DC" data-sub="De ratelsleutel met accu, doppen en kabel netjes op een rij."><span class="tape"></span><img src="img/rw502-in-de-doos.jpg" alt="Ratelsleutel met accu, doppen en kabel" loading="lazy"><div class="cap">In de doos<small>RW502DC</small></div></button>
+      <button class="shot" data-cat="ai" data-cap="AI-sfeerbeeld · ontvochtiger" data-sub="Een rustig sfeerbeeld van de ontvochtiger in een woonkamer."><span class="tape"></span><img src="img/ai-ontvochtiger.jpg" alt="AI-sfeerbeeld van een ontvochtiger in een woonkamer met een vrouw op de bank"><div class="cap">AI-sfeerbeeld · ontvochtiger<small>Higgsfield + Photoshop</small></div></button>
+      <button class="shot" data-cat="product" data-cap="Wat zit er in de doos · CH521AC" data-sub="Kachel met losse ophangbeugels, in de vaste VONROC-opmaak."><span class="tape"></span><img src="img/ch521ac-in-de-doos.jpg" alt="Kachel met ophangbeugels"><div class="cap">In de doos<small>CH521AC zwart</small></div></button>
+      <button class="shot" data-cat="product" data-cap="Wat zit er in de doos · RW502DC" data-sub="De ratelsleutel met accu, doppen en kabel netjes op een rij."><span class="tape"></span><img src="img/rw502-in-de-doos.jpg" alt="Ratelsleutel met accu, doppen en kabel"><div class="cap">In de doos<small>RW502DC</small></div></button>
 
-      <button class="shot" data-cat="ai" data-cap="AI-sfeerbeeld · kofferbak" data-sub="Laat zien dat de bolderkar inklapbaar is en in je auto past. Wat ik leerde: 'realistic' in je prompt zetten en de persoon goed beschrijven."><span class="tape"></span><img src="img/ai-sfeerbeeld-2.jpg" alt="AI-sfeerbeeld: vrouw zet bolderkar in de kofferbak" loading="lazy"><div class="cap">AI-sfeerbeeld · kofferbak<small>Higgsfield + Photoshop</small></div></button>
-      <button class="shot" data-cat="product" data-cap="USP-beeld · BH501AC" data-sub="Zwevend product met schaduw, met ruimte voor de USP-teksten."><span class="tape"></span><img src="img/bh501ac-usp.jpg" alt="Zwevende wandkachel" loading="lazy"><div class="cap">USP-beeld<small>BH501AC beige</small></div></button>
-      <button class="shot" data-cat="product" data-cap="USP-beeld · CH521AC" data-sub="Product in de hoek, zodat er veel ruimte is voor tekst."><span class="tape"></span><img src="img/ch521ac-usp.jpg" alt="Kachel op wieltjes" loading="lazy"><div class="cap">USP-beeld<small>CH521AC zwart</small></div></button>
+      <button class="shot" data-cat="ai" data-cap="AI-sfeerbeeld · kofferbak" data-sub="Laat zien dat de bolderkar inklapbaar is en in je auto past. Wat ik leerde: 'realistic' in je prompt zetten en de persoon goed beschrijven."><span class="tape"></span><img src="img/ai-sfeerbeeld-2.jpg" alt="AI-sfeerbeeld: vrouw zet bolderkar in de kofferbak"><div class="cap">AI-sfeerbeeld · kofferbak<small>Higgsfield + Photoshop</small></div></button>
+      <button class="shot" data-cat="product" data-cap="USP-beeld · BH501AC" data-sub="Zwevend product met schaduw, met ruimte voor de USP-teksten."><span class="tape"></span><img src="img/bh501ac-usp.jpg" alt="Zwevende wandkachel"><div class="cap">USP-beeld<small>BH501AC beige</small></div></button>
+      <button class="shot" data-cat="product" data-cap="USP-beeld · CH521AC" data-sub="Product in de hoek, zodat er veel ruimte is voor tekst."><span class="tape"></span><img src="img/ch521ac-usp.jpg" alt="Kachel op wieltjes"><div class="cap">USP-beeld<small>CH521AC zwart</small></div></button>
 
-      <div class="g-note"><div><b>Productbeelden</b><span class="script">voor de webshop</span></div><ul><li>→ 1600 × 1600 px</li><li>→ kleiner dan 1 MB</li><li>→ altijd met SKU</li></ul></div>
     </div>
 
 
@@ -823,7 +826,7 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
       <div class="card s-kiwi reveal tilt-l">
         <span class="label">Positief</span>
         <h4>👍 Wat ik goed deed</h4>
-        <p>Ik pakte opdrachten snel op en werd steeds zelfstandiger. Vragen stellen ging ook steeds beter: ik stapte makkelijker op mensen af als ik iets wilde weten. Aan het eind heb ik zelf een extra opdracht opgepakt: een marktonderzoek en fotobriefing voor een nieuwe stofzuiger.</p>
+        <p>Ik pakte opdrachten snel op en werd steeds zelfstandiger. Vragen stellen ging ook steeds beter: ik stapte makkelijker op mensen af als ik iets wilde weten. Aan het eind kreeg ik ook een grotere opdracht: een marktonderzoek en fotobriefing om een stofzuiger in de nieuwe stijl te zetten.</p>
       </div>
       <div class="card s-rasp reveal tilt-r">
         <span class="label">Kritisch</span>
@@ -842,7 +845,7 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
     <h3 class="sub reveal">Dit neem ik mee</h3>
     <div class="grid g3">
       <div class="card reveal tilt-l" style="background:#001e36;color:#fff"><h4 style="color:#31a8ff">Photoshop</h4><p>Ik heb geleerd om productafbeeldingen van begin tot eind te bewerken. In het begin wist ik nog bijna niks van Photoshop, maar door deze stage is mijn kennis ervan veel groter geworden.</p></div>
-      <div class="card s-jean reveal tilt-l"><h4>AI-sfeerbeelden</h4><p>Hoe ik AI kan gebruiken voor sfeerbeelden en hoe ik betere prompts schrijf.</p></div>
+      <div class="card s-jean reveal tilt-l"><h4>AI-sfeerbeelden</h4><p>Hoe ik AI kan gebruiken voor sfeerbeelden en hoe ik betere prompts schrijf. Ik ben er ook achter gekomen wat AI goed oppakt en waar het vaak misgaat.</p></div>
       <div class="card s-tang reveal tilt-r"><h4>Vragen stellen</h4><p>Collega's vinden het helemaal niet erg als je iets vraagt. Dit wil ik blijven oefenen, zodat ik zelfstandiger en zekerder word.</p></div>
     </div>
 
@@ -888,7 +891,7 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
       <span class="label" style="background:var(--kiwi)">Tot slot</span>
       <h3 style="font-size:clamp(34px,5vw,54px)">Wat ik meeneem</h3>
       <p style="margin-top:14px">Als ik terugkijk op mijn stage bij VONROC, heb ik niet alleen veel geleerd over grafische vormgeving, maar ook over mezelf. Ik weet nu beter wat ik belangrijk vind in een toekomstige baan en wat wel en niet bij mij past.</p>
-      <p>Ik heb ook gemerkt dat ik mezelf soms meer mag uitdagen en dat ik vaak meer kan dan ik vooraf denk. Deze ervaringen neem ik mee naar mijn volgende stage en de rest van mijn opleiding. Ik hoop mezelf steeds verder te ontwikkelen en beter te ontdekken wat ik later wil doen.</p>
+      <p>Ik heb ook gemerkt dat ik mezelf soms meer mag uitdagen en dat ik vaak meer kan dan ik vooraf denk. Ik twijfel soms wel aan wat ik doe, omdat ik best perfectionistisch ben. Daardoor vind ik het soms lastig om aan een opdracht te beginnen, omdat het meteen perfect moet zijn. Deze ervaringen neem ik mee naar mijn volgende stage en de rest van mijn opleiding. Ik hoop mezelf steeds verder te ontwikkelen en beter te ontdekken wat ik later wil doen.</p>
     </div>
   </div>
 </section>
@@ -926,7 +929,7 @@ footer a.top{font-weight:600;color:var(--ink);background:var(--kiwi);padding:8px
       <h3>Mijn ervaring met AI <span class="script">en mijn gevoel</span></h3>
       <div class="ai-end-list">
         <div class="ae" style="--c:var(--tang)"><b>Leuk om te proberen</b><p>Ik vond het erg leuk om op deze manier met AI te experimenteren. Het was interessant om te ontdekken hoeveel mogelijkheden er zijn en hoe je met verschillende ideeën uiteindelijk tot een ontwerp kunt komen. Toch weet ik niet of ik dit vaker op deze manier zou willen doen.</p></div>
-        <div class="ae" style="--c:var(--rasp)"><b>Maar het gevoel miste</b><p>Toen het reflectieverslag af was, merkte ik namelijk dat ik niet helemaal hetzelfde gevoel had als bij een opdracht die ik zelf heb vormgegeven. Normaal gesproken, als ik iets zelf heb gemaakt en het uiteindelijk helemaal goed en af is, voel ik me trots op mijn werk en op mezelf. Dat gevoel miste ik nu een beetje. Ook al heb ik zelf veel keuzes gemaakt, dingen aangepast en AI aangestuurd, toch voelt het niet helemaal alsof ik het zelf heb gemaakt.</p></div>
+        <div class="ae" style="--c:var(--rasp)"><b>Mijn twijfels</b><p>Toen het reflectieverslag af was, merkte ik namelijk dat ik niet helemaal hetzelfde gevoel had als bij een opdracht die ik zelf heb vormgegeven. Normaal gesproken, als ik iets zelf heb gemaakt en het uiteindelijk helemaal goed en af is, voel ik me trots op mijn werk en op mezelf. Dat gevoel miste ik nu een beetje. Ook al heb ik zelf veel keuzes gemaakt, dingen aangepast en AI aangestuurd, toch voelt het niet helemaal alsof ik het zelf heb gemaakt.</p></div>
         <div class="ae" style="--c:var(--kiwi)"><b>Wat ik ervan meeneem</b><p>Ik denk dat dit voor mij ook een belangrijk verschil is tussen AI gebruiken als hulpmiddel en AI een groot deel van het werk laten doen. Ik vind het leuk om ermee te experimenteren en zie zeker de voordelen ervan, maar ik haal ook veel plezier uit het zelf creëren van iets. Voor mij hoeft AI dus niet alles over te nemen. Ik wil het best blijven gebruiken, maar vooral op momenten waarop het mijn eigen ideeën en creativiteit ondersteunt.</p></div>
       </div>
     </div>
@@ -958,7 +961,7 @@ const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelect
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const dots=$('#dots');
-for(let i=0;i<100;i++){const s=document.createElement('span');s.className='c'+((i*7+Math.floor(i/20))%4+1);s.addEventListener('pointerenter',()=>s.classList.add('on'));s.style.transitionDelay=((i%20)*30+Math.floor(i/20)*60)+'ms';dots.appendChild(s)}
+for(let i=0;i<100;i++){const s=document.createElement('span');s.className='c'+((i*7+Math.floor(i/20))%4+1);s.style.transitionDelay=((i%20)*30+Math.floor(i/20)*60)+'ms';dots.appendChild(s)}
 
 function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count,t0=performance.now(),d=reduce?0:1300;
   const step=t=>{const p=d?Math.min(1,(t-t0)/d):1;el.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString('nl-NL');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
